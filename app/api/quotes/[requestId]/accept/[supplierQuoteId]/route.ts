@@ -1,0 +1,4 @@
+import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+export const runtime='nodejs'; export const dynamic='force-dynamic';
+export async function POST(_req:Request,{params}:{params:Promise<{requestId:string;supplierQuoteId:string}>}){const api=process.env.BUILDSUPPLY_API_URL;const token=(await cookies()).get('bs_access_token')?.value;if(!api)return NextResponse.json({error:'Quote API is not configured.'},{status:503});if(!token)return NextResponse.json({error:'Please sign in.'},{status:401});const {requestId,supplierQuoteId}=await params;try{const r=await fetch(`${api.replace(/\/$/,'')}/api/v1/quotes/${requestId}/accept/${supplierQuoteId}`,{method:'POST',headers:{Authorization:`Bearer ${token}`},cache:'no-store'});return NextResponse.json(await r.json().catch(()=>({})),{status:r.status});}catch{return NextResponse.json({error:'Unable to accept supplier response.'},{status:503});}}
