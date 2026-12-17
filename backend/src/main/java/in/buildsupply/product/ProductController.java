@@ -21,6 +21,11 @@ public class ProductController {
   Category cat=categories.findById(r.categoryId()).orElseThrow(()->new ResponseStatusException(HttpStatus.BAD_REQUEST,"Unknown category"));
   Product p=products.save(new Product(r.name(),r.slug(),r.brand(),r.description(),r.specificationJson(),cat,r.baseUnit(),r.hsnCode())); return view(p);
  }
+ public record SupplierOfferView(UUID id,UUID productId,String productName,String productSlug,long unitPricePaise,BigDecimal minimumOrderQty,BigDecimal availableQty,String unit,String servicePincodes,Integer leadTimeDays,boolean active){}
+ @GetMapping("/suppliers/offers") @Transactional(readOnly=true) public List<SupplierOfferView> supplierOffers(Authentication a){
+  Supplier supplier=suppliers.findByUser_Id(UUID.fromString(a.getName())).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Supplier profile not found"));
+  return offers.findAllBySupplierId(supplier.getId()).stream().map(o->new SupplierOfferView(o.getId(),o.getProduct().getId(),o.getProduct().getName(),o.getProduct().getSlug(),o.getUnitPricePaise(),o.getMinimumOrderQty(),o.getAvailableQty(),o.getUnit(),o.getServicePincodes(),o.getLeadTimeDays(),o.isActive())).toList();
+ }
  @PostMapping("/suppliers/offers") @ResponseStatus(HttpStatus.CREATED) @Transactional public OfferView createOffer(@Valid @RequestBody OfferCreate r,Authentication a){
   Supplier supplier=suppliers.findByUser_Id(UUID.fromString(a.getName())).orElseThrow(()->new ResponseStatusException(HttpStatus.BAD_REQUEST,"Complete supplier registration first"));
   if(supplier.getStatus()!=SupplierStatus.VERIFIED) throw new ResponseStatusException(HttpStatus.FORBIDDEN,"Supplier account must be verified before publishing offers");
