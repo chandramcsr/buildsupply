@@ -1,6 +1,6 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-17 (catalog, product detail, quote-request and supplier sign-in routing added; CI pending)
+Last updated: 2026-12-17 (supplier dashboard, admin supplier verification and product master UI added; CI pending)
 
 This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
 
@@ -17,7 +17,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 ## 1. Immediate engineering / CI
 
 - [x] Confirm GitHub Actions workflow is enabled and PR event is eligible.
-- [x] Trigger CI for PR #1 and verify frontend and backend jobs passed on the latest PR head.
+- [x] Trigger CI for PR #1 and verify frontend and backend jobs passed on an earlier application snapshot.\n- [ ] Verify CI on the current supplier/admin workflow implementation before treating it as build-validated.
 - [ ] Fix frontend dependency, lint or Next.js production-build failures.
 - [ ] Fix Maven compile, test or packaging failures.
 - [ ] Add a committed frontend lockfile and switch CI to deterministic `npm ci` (after confirming package manager/version).
@@ -75,11 +75,11 @@ This is the central working backlog for BuildSupply. Use this file as the source
 
 - [ ] Define supplier onboarding fields and required business documents.
 - [ ] Define India-specific supplier verification: legal name, GSTIN where applicable, address, bank/payment details and document review.
-- [ ] Build admin supplier review/approval/rejection workflow and UI.
+- [ ] Build admin supplier review/approval/rejection workflow and UI (implemented on development branch; pending CI and role-based testing).
 - [ ] Add supplier profile edit and document upload.
-- [ ] Build supplier offer create/edit/pause/expire workflow.
+- [ ] Build supplier offer create/edit/pause/expire workflow (create and own-offer listing implemented; edit/pause/expire remain pending CI and testing).
 - [ ] Prevent unverified suppliers from publishing or exposing active offers.
-- [ ] Build admin product-master/category/attribute management.
+- [ ] Build admin product-master/category/attribute management (basic product creation form implemented; edit/category/attribute management remain pending CI and testing).
 - [ ] Define canonical product attributes for each launch category (e.g. cement grade/brand/pack size; steel grade/diameter/brand).
 - [ ] Define duplicate product matching and supplier-offer-to-product mapping.
 - [ ] Add product image upload/storage (planned S3), validation and image optimization.
@@ -92,7 +92,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [ ] Test home, category, search, product detail and supplier offer views.\n- [ ] Validate catalog search/category filters, product detail pages and product-to-quote prefill after CI and local frontend testing.
 - [ ] Build customer account/profile and order/quote history views.
 - [ ] Build a dedicated cart and request-for-quote flow (current product inquiry is captured through the contact-message endpoint; confirm quote-first MVP scope before expanding).
-- [ ] Build supplier dashboard for profile, offers and inquiry/order management.
+- [ ] Build supplier dashboard for profile and offers (profile status, own-offer listing and offer creation implemented; inquiry/order management remains pending CI and testing).
 - [ ] Build admin dashboard for supplier review, products, categories and orders.
 - [ ] Add loading, empty, validation, error and retry states.
 - [ ] Add SEO metadata, canonical URLs, sitemap, robots rules and structured data where appropriate.
