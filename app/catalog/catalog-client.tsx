@@ -58,7 +58,7 @@ export default function CatalogClient() {
           {p.brand && <p className="mt-1 text-sm text-stone-500">Brand: {p.brand}</p>}
           <p className="mt-2 text-sm text-stone-600">Selling unit: {p.unit}</p>
           {offer ? <><p className="mt-3 text-lg font-black text-emerald-800">{inr(offer.unitPricePaise)} <span className="text-xs font-medium text-stone-500">/ {offer.unit}</span></p><p className="mt-2 text-xs text-stone-500">{p.offers?.length} supplier offer(s) available · from {offer.city} · MOQ {offer.minimumOrderQty} {offer.unit}</p></> : <p className="mt-3 text-sm text-stone-500">{p.description || 'Request a supplier quotation for pricing.'}</p>}
-          <a href={`/contact?product=${encodeURIComponent(p.name)}`} className="mt-5 inline-block rounded-xl bg-emerald-800 px-4 py-2 text-sm font-bold text-white">Request pricing</a>
+          <div className="mt-5 flex flex-wrap gap-2">{p.slug && <a href={`/catalog/${encodeURIComponent(p.slug)}`} className="rounded-xl border border-stone-300 px-4 py-2 text-sm font-bold">View details</a>}<a href={`/contact?product=${encodeURIComponent(p.name)}`} className="rounded-xl bg-emerald-800 px-4 py-2 text-sm font-bold text-white">Request pricing</a></div>
         </article>;
       })}
       {!loading && filtered.length === 0 && <div className="rounded-2xl border border-dashed border-stone-300 p-8 text-center sm:col-span-2"><p className="font-bold">No matching materials</p><p className="mt-2 text-sm text-stone-500">Try another search or select all categories.</p><button type="button" onClick={()=>{setSearch('');setCategory('ALL');}} className="mt-4 rounded-xl border border-stone-300 px-4 py-2 text-sm font-bold">Clear filters</button></div>}
