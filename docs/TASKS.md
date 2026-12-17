@@ -10,7 +10,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [x] CI workflow added on `chore/ci-build-validation` (commit `d43b09d`).
 - [x] Draft PR #1 opened: https://github.com/chandramcsr/buildsupply/pull/1
 - [x] CI workflow execution and frontend/backend build results verified (application-code snapshot `d62399b` (the subsequent commit only updates this tracker); frontend and backend jobs passed).
-- [ ] Neon connection and database migrations verified in a real environment.
+- [x] Existing Sanchay Neon project selected; isolated empty `buildsupply` database created on its `production` branch. Flyway migration and application connectivity remain unverified.
 - [ ] MVP tested end-to-end.
 - [ ] Hosting/deployment selected, costed and completed.
 
@@ -28,7 +28,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 
 ## 2. Neon PostgreSQL and persistence
 
-- [ ] Confirm the intended Neon project/database and create separate development/staging branches or databases.
+- [x] Confirm the intended Neon project/database and create isolated `buildsupply` database within the existing Sanchay Neon project (shared project, separate database).
 - [ ] Configure pooled JDBC URL, username and password through environment secrets.
 - [ ] Verify backend can connect to Neon from local development.
 - [ ] Run Flyway migration against a clean development database.
