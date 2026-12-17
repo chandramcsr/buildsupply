@@ -1,0 +1,165 @@
+# BuildSupply – Project Task Tracker
+
+Last updated: 2026-12-17
+
+This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
+
+## Status snapshot
+
+- [x] Initial MVP code committed to `main` (69 files; commit `d4e6b66`).
+- [x] CI workflow added on `chore/ci-build-validation` (commit `d43b09d`).
+- [x] Draft PR #1 opened: https://github.com/chandramcsr/buildsupply/pull/1
+- [ ] CI workflow execution and frontend/backend build results verified.
+- [ ] Neon connection and database migrations verified in a real environment.
+- [ ] MVP tested end-to-end.
+- [ ] Hosting/deployment selected, costed and completed.
+
+## 1. Immediate engineering / CI
+
+- [ ] Check why the new GitHub Actions workflow has not produced a run; confirm workflow is enabled and PR event is eligible.
+- [ ] Trigger or otherwise obtain a real CI run for PR #1.
+- [ ] Fix frontend dependency, lint or Next.js production-build failures.
+- [ ] Fix Maven compile, test or packaging failures.
+- [ ] Add a committed frontend lockfile and switch CI to deterministic `npm ci` (after confirming package manager/version).
+- [ ] Add automated backend unit/integration tests; current build verification alone is not sufficient.
+- [ ] Add frontend lint/type-check steps to CI.
+- [ ] Review CI permissions, triggers and dependency/action versions.
+- [ ] Review PR #1 diff and checks; keep it draft until validated and explicitly approved for merge.
+
+## 2. Neon PostgreSQL and persistence
+
+- [ ] Confirm the intended Neon project/database and create separate development/staging branches or databases.
+- [ ] Configure pooled JDBC URL, username and password through environment secrets.
+- [ ] Verify backend can connect to Neon from local development.
+- [ ] Run Flyway migration against a clean development database.
+- [ ] Verify Hibernate schema validation succeeds.
+- [ ] Test CRUD and constraints for users, suppliers, categories, products, offers and contact inquiries.
+- [ ] Add indexes and query/pagination review for catalog and supplier-offer lookups.
+- [ ] Define backup/restore and migration rollback/recovery procedure.
+- [ ] Confirm connection-pool sizing for the selected hosting runtime.
+
+## 3. Backend – Java 21 / Spring Boot modular monolith
+
+- [ ] Build and run the API locally with documented environment variables.
+- [ ] Verify all documented endpoints and response/error contracts.
+- [ ] Add API pagination, filtering and sorting for product/catalog endpoints.
+- [ ] Add product search by name, category, brand/specification and location as MVP scope requires.
+- [ ] Add supplier offer fields and rules: MOQ, unit, price tiers, stock/availability, delivery area, lead time and validity.
+- [ ] Validate money/quantity precision and integer-paise handling consistently.
+- [ ] Add order/quote domain and lifecycle APIs.
+- [ ] Add inventory/stock reservation and concurrency protection before accepting orders.
+- [ ] Add delivery/pickup options, serviceability and delivery-charge rules.
+- [ ] Add idempotency for order/payment-related write operations.
+- [ ] Add structured validation, consistent error responses and API versioning review.
+- [ ] Add unit, repository, security and integration tests (including PostgreSQL-backed tests).
+- [ ] Add OpenAPI/Swagger documentation.
+
+## 4. Authentication, authorization and security
+
+- [ ] Verify customer and supplier registration/login end-to-end through the Next.js proxy.
+- [ ] Verify JWT cookie flags: HttpOnly, Secure in production, SameSite and appropriate expiry.
+- [ ] Review CSRF protection and cookie-based write requests.
+- [ ] Add email verification and resend flow.
+- [ ] Add password reset/change flow with secure, expiring tokens.
+- [ ] Add rate limiting and abuse protection for login, registration and public contact endpoints.
+- [ ] Define token expiry, refresh/revocation and logout behavior.
+- [ ] Review role checks and authorization on every supplier/admin endpoint.
+- [ ] Create and verify the first admin through controlled bootstrap; remove bootstrap credentials after use.
+- [ ] Add admin audit events for supplier verification and catalog changes.
+- [ ] Review secrets handling, CORS, security headers, dependency vulnerabilities and logging of personal data.
+
+## 5. Supplier onboarding and catalog operations
+
+- [ ] Define supplier onboarding fields and required business documents.
+- [ ] Define India-specific supplier verification: legal name, GSTIN where applicable, address, bank/payment details and document review.
+- [ ] Build admin supplier review/approval/rejection workflow and UI.
+- [ ] Add supplier profile edit and document upload.
+- [ ] Build supplier offer create/edit/pause/expire workflow.
+- [ ] Prevent unverified suppliers from publishing or exposing active offers.
+- [ ] Build admin product-master/category/attribute management.
+- [ ] Define canonical product attributes for each launch category (e.g. cement grade/brand/pack size; steel grade/diameter/brand).
+- [ ] Define duplicate product matching and supplier-offer-to-product mapping.
+- [ ] Add product image upload/storage (planned S3), validation and image optimization.
+- [ ] Add catalog moderation and inactive/out-of-stock handling.
+
+## 6. Frontend – Next.js / TypeScript
+
+- [ ] Run local install, lint, type-check and production build.
+- [ ] Verify responsive layouts on mobile, tablet and desktop.
+- [ ] Test home, category, search, product detail and supplier offer views.
+- [ ] Build customer account/profile and order/quote history views.
+- [ ] Build cart and request-for-quote flow (confirm MVP transaction model before implementation).
+- [ ] Build supplier dashboard for profile, offers and inquiry/order management.
+- [ ] Build admin dashboard for supplier review, products, categories and orders.
+- [ ] Add loading, empty, validation, error and retry states.
+- [ ] Add SEO metadata, canonical URLs, sitemap, robots rules and structured data where appropriate.
+- [ ] Add analytics and consent/privacy review before enabling tracking.
+- [ ] Verify accessibility, keyboard navigation and form labels.
+
+## 7. Orders, payments, tax and fulfillment
+
+- [ ] Decide whether MVP begins with quote requests, direct checkout, or both.
+- [ ] Define order states, cancellation, partial fulfillment, returns and refunds.
+- [ ] Define stock reservation and release rules for failed/expired orders.
+- [ ] Integrate Razorpay in test mode only.
+- [ ] Verify webhook signatures and make webhook processing idempotent.
+- [ ] Reconcile payment status from trusted server-side events; never trust browser redirect alone.
+- [ ] Define seller settlement/commission and marketplace fee model.
+- [ ] Define delivery partner/own-delivery/pickup model and proof of delivery.
+- [ ] Obtain India-specific review of GST, HSN classification, tax invoices, e-invoicing applicability, TCS/TDS and marketplace obligations before live transactions.
+- [ ] Complete merchant onboarding and production payment approval before live payments.
+
+## 8. Hosting, environments and operations
+
+- [ ] Choose backend hosting (compare low-cost options; do not assume AWS App Runner/ECS is free).
+- [ ] Confirm AWS Amplify hosting suitability and cost for the Next.js frontend.
+- [ ] Create development, staging and production configuration/secrets.
+- [ ] Configure domain, DNS, TLS and production frontend/backend URLs.
+- [ ] Configure Neon production database and access controls.
+- [ ] Configure S3 buckets and least-privilege access if product uploads are enabled.
+- [ ] Set up health checks, structured logs, metrics and error alerting.
+- [ ] Set up uptime monitoring and operational alerts.
+- [ ] Define database backup, restore test and incident runbook.
+- [ ] Configure deployment automation, rollback strategy and release checklist.
+- [ ] Add budget alerts and review expected monthly spend before enabling paid AWS services.
+
+## 9. Product, business and launch readiness
+
+- [ ] Select the first pilot city/district in India.
+- [ ] Confirm launch categories and narrow initial catalog to manageable SKUs.
+- [ ] Decide initial supply mix: own inventory, distributor/wholesaler partners and third-party sellers.
+- [ ] Define customer segments and pricing/quote rules for homeowners, contractors, builders and resellers.
+- [ ] Recruit and onboard pilot suppliers; validate real prices, MOQ, stock and delivery coverage.
+- [ ] Define customer support, supplier dispute and escalation process.
+- [ ] Prepare terms of service, privacy policy, refund/cancellation policy and supplier agreement with qualified review.
+- [ ] Conduct security, performance and usability testing with pilot users.
+- [ ] Run a limited pilot before public launch; capture issues and supplier/customer feedback.
+- [ ] Define launch success metrics (active verified suppliers, catalog coverage, quote response time, conversion, fulfillment and repeat usage).
+
+## 10. Decisions still needed
+
+- [ ] Pilot launch city/district.
+- [ ] MVP transaction model: quote-first, checkout-first or hybrid.
+- [ ] Initial category/SKU scope.
+- [ ] Backend hosting target and monthly budget ceiling.
+- [ ] Supplier onboarding and verification requirements.
+- [ ] Delivery/fulfillment operating model.
+- [ ] Marketplace revenue model and supplier settlement approach.
+
+## Suggested execution order
+
+1. Get CI running and establish a repeatable green build.
+2. Connect Neon and verify migrations/persistence.
+3. Run and test the existing MVP locally end-to-end.
+4. Close authentication/security gaps and complete supplier/admin workflows.
+5. Finalize the pilot scope and quote/order journey.
+6. Implement the selected transaction, inventory and fulfillment flows.
+7. Deploy a staging environment, test with pilot suppliers/customers, then prepare production.
+
+## Working rules
+
+- Keep secrets, credentials and real customer data out of Git.
+- Do not enable live payments until merchant onboarding and signed webhook verification are complete.
+- Do not mark a task complete until it has been tested or independently verified.
+- Keep pull requests small; do not merge PRs without explicit owner approval.
+- Update this tracker when scope changes, tasks are completed or new blockers appear.
