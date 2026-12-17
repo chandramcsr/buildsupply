@@ -1,6 +1,6 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-17 (product detail, quote-request UI and transactional product mapping added; CI pending)
+Last updated: 2026-12-17 (catalog, product detail, quote-request and supplier sign-in routing added; CI pending)
 
 This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
 
