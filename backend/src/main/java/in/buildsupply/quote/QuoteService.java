@@ -78,7 +78,7 @@ public class QuoteService {
     @Transactional
     public SupplierQuoteView submit(UUID userId,UUID requestId,SubmitSupplierQuoteInput input){
         Supplier supplier=suppliers.findByUser_Id(userId).orElseThrow(()->new ResponseStatusException(HttpStatus.FORBIDDEN,"Supplier profile required"));
-        if(supplier.getStatus()!=SupplierStatus.VERIFIED)throw new ResponseStatusException(HttpStatus.FORBIDDEN,"Only verified suppliers can respond"));
+        if(supplier.getStatus()!=SupplierStatus.VERIFIED)throw new ResponseStatusException(HttpStatus.FORBIDDEN,"Only verified suppliers can respond");
         QuoteRequest request=requests.findDetailedById(requestId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Quote request not found"));
         if(!"OPEN".equals(request.getStatus())||request.getExpiresAt()!=null&&request.getExpiresAt().isBefore(Instant.now()))
             throw new ResponseStatusException(HttpStatus.CONFLICT,"This quote request is no longer open");
