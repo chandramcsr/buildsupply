@@ -1,6 +1,6 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-17 (catalog search and product quote prefill implemented; CI pending)
+Last updated: 2026-12-17 (catalog, product detail and quote-request UI added; CI pending)
 
 This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
 
@@ -89,7 +89,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 
 - [ ] Run local install, lint, type-check and production build.
 - [ ] Verify responsive layouts on mobile, tablet and desktop.
-- [ ] Test home, category, search, product detail and supplier offer views.\n- [ ] Validate newly added catalog search/category filters and product-to-quote prefill after CI and local frontend testing.
+- [ ] Test home, category, search, product detail and supplier offer views.\n- [ ] Validate catalog search/category filters, product detail pages and product-to-quote prefill after CI and local frontend testing.
 - [ ] Build customer account/profile and order/quote history views.
 - [ ] Build a dedicated cart and request-for-quote flow (current product inquiry is captured through the contact-message endpoint; confirm quote-first MVP scope before expanding).
 - [ ] Build supplier dashboard for profile, offers and inquiry/order management.
