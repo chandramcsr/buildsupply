@@ -1,6 +1,6 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-17 (quote lifecycle schema drafted; CI pending)
+Last updated: 2026-12-17 (quote lifecycle API and UI implementation added; CI and tests pending)
 
 This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
 
@@ -43,18 +43,23 @@ This is the central working backlog for BuildSupply. Use this file as the source
 
 ## 3. Backend – Java 21 / Spring Boot modular monolith
 
+- [x] Draft V2 quote lifecycle migration for customer requests, requested items, supplier responses and response items; NOT applied to Neon.
+- [ ] Verify new quote domain entities, repositories, service and API controllers in CI; enforce customer ownership and verified supplier role checks.
+- [ ] Verify supplier-facing request DTO excludes customer notes/contact information and customer-only fields.
+- [ ] Add quote lifecycle automated tests, including cross-customer and cross-supplier access denial, duplicate supplier response, invalid request-item references, and acceptance of another customer's quote denial.
+
 - [ ] Build and run the API locally with documented environment variables.
 - [ ] Verify all documented endpoints and response/error contracts.
 - [ ] Add API pagination, filtering and sorting for product/catalog endpoints.
 - [ ] Add product search by name, category, brand/specification and location as MVP scope requires.
 - [ ] Add supplier offer fields and rules: MOQ, unit, price tiers, stock/availability, delivery area, lead time and validity.
 - [ ] Validate money/quantity precision and integer-paise handling consistently.
-- [ ] Add order/quote domain and lifecycle APIs (quote request schema drafted in V2; backend APIs and authorization remain pending).
+- [ ] Verify quote lifecycle APIs, customer ownership, supplier ownership, verified-supplier gating and acceptance behavior with automated tests (V2 migration remains unapplied).
 - [ ] Add inventory/stock reservation and concurrency protection before accepting orders.
 - [ ] Add delivery/pickup options, serviceability and delivery-charge rules.
 - [ ] Add idempotency for order/payment-related write operations.
 - [ ] Add structured validation, consistent error responses and API versioning review.
-- [ ] Add unit, repository, security and integration tests (including PostgreSQL-backed tests).
+- [ ] Add unit, repository, security and integration tests (including PostgreSQL-backed tests); quote lifecycle tests are required before V2 migration approval.
 - [ ] Add OpenAPI/Swagger documentation.
 
 ## 4. Authentication, authorization and security
@@ -91,9 +96,9 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [ ] Verify responsive layouts on mobile, tablet and desktop.
 - [ ] Test home, category, search, product detail and supplier offer views.
 - [ ] Validate catalog search/category filters, product detail pages and product-to-quote prefill after CI and local frontend testing.
-- [ ] Build customer account/profile and quote history views (profile page and authenticated `/me` API implemented; quote history awaits quote APIs).
-- [ ] Build a dedicated request-for-quote flow (V2 quote schema drafted; customer UI and API remain pending).
-- [ ] Build supplier dashboard for profile and offers (profile status, own-offer listing and offer creation implemented; inquiry/order management remains pending CI and testing).
+- [ ] Verify customer quote submission/history/acceptance UI and role-specific navigation (implemented on development branch; CI and end-to-end tests pending).
+- [ ] Verify customer request-for-quote workflow and supplier response workflow (implemented on development branch; CI and end-to-end tests pending).
+- [ ] Verify supplier quote inbox and response workflow (implemented on development branch; CI and ownership/security tests pending).
 - [ ] Build admin dashboard for supplier review and product creation (implemented; order management, product editing and category management remain pending CI and role-based testing).
 - [ ] Add loading, empty, validation, error and retry states.
 - [ ] Add SEO metadata, canonical URLs, sitemap, robots rules and structured data where appropriate.
