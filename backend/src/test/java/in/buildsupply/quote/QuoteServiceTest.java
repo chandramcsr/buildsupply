@@ -48,7 +48,7 @@ class QuoteServiceTest {
     @Test void unknownUserCannotCreateQuote(){
         when(users.findById(userId)).thenReturn(Optional.empty());
         ResponseStatusException error=assertThrows(ResponseStatusException.class,
-            ()->service.create(userId,new QuoteService.CreateRequestInput(null,null,null,null,null,null,java.util.List.of())));
+            ()->service.create(userId,new QuoteService.CreateRequestInput(null,null,null,null,null,java.util.List.of())));
         assertEquals(401,error.getStatusCode().value());
         verifyNoInteractions(products,requests);
     }
