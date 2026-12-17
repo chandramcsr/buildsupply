@@ -66,18 +66,21 @@ public class QuoteService {
     }
     @Transactional
     public List<SupplierRequestView> openRequests(UUID userId){
+        user(userId,Role.SUPPLIER);
         Supplier supplier=suppliers.findByUser_Id(userId).orElseThrow(()->new ResponseStatusException(HttpStatus.FORBIDDEN,"Supplier profile required"));
         if(supplier.getStatus()!=SupplierStatus.VERIFIED)throw new ResponseStatusException(HttpStatus.FORBIDDEN,"Only verified suppliers can view quote requests");
         return requests.findOpenRequests().stream().map(q->new SupplierRequestView(q.getId(),q.getStatus(),q.getDeliveryCity(),q.getDeliveryState(),q.getDeliveryPincode(),q.getExpiresAt(),q.getCreatedAt(),q.getItems().stream().map(i->new ItemView(i.getId(),i.getProduct().getId(),i.getProduct().getName(),i.getRequestedQuantity(),i.getUnit(),null)).toList())).toList();
     }
     @Transactional
     public List<SupplierQuoteView> mySupplierQuotes(UUID userId){
+        user(userId,Role.SUPPLIER);
         Supplier supplier=suppliers.findByUser_Id(userId).orElseThrow(()->new ResponseStatusException(HttpStatus.FORBIDDEN,"Supplier profile required"));
         if(supplier.getStatus()!=SupplierStatus.VERIFIED)throw new ResponseStatusException(HttpStatus.FORBIDDEN,"Only verified suppliers can manage quote responses");
         return supplierQuotes.findAllBySupplier_IdOrderByCreatedAtDesc(supplier.getId()).stream().map(this::view).toList();
     }
     @Transactional
     public SupplierQuoteView submit(UUID userId,UUID requestId,SubmitSupplierQuoteInput input){
+        user(userId,Role.SUPPLIER);
         Supplier supplier=suppliers.findByUser_Id(userId).orElseThrow(()->new ResponseStatusException(HttpStatus.FORBIDDEN,"Supplier profile required"));
         if(supplier.getStatus()!=SupplierStatus.VERIFIED)throw new ResponseStatusException(HttpStatus.FORBIDDEN,"Only verified suppliers can respond");
         QuoteRequest request=requests.findDetailedById(requestId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Quote request not found"));
