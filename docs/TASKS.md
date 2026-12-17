@@ -1,6 +1,6 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-17 (supplier dashboard, admin supplier verification and product master UI added; CI pending)
+Last updated: 2026-12-17 (supplier dashboard, admin product/supplier workspace and customer account profile added; CI pending)
 
 This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
 
@@ -17,7 +17,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 ## 1. Immediate engineering / CI
 
 - [x] Confirm GitHub Actions workflow is enabled and PR event is eligible.
-- [x] Trigger CI for PR #1 and verify frontend and backend jobs passed on an earlier application snapshot.\n- [ ] Verify CI on the current supplier/admin workflow implementation before treating it as build-validated.
+- [x] Trigger CI for PR #1 and verify frontend and backend jobs passed on an earlier application snapshot.\n- [ ] Verify frontend CI on the current supplier/admin/customer workspace implementation; backend Maven verification passed on commit `5efd821`.
 - [ ] Fix frontend dependency, lint or Next.js production-build failures.
 - [ ] Fix Maven compile, test or packaging failures.
 - [ ] Add a committed frontend lockfile and switch CI to deterministic `npm ci` (after confirming package manager/version).
@@ -90,10 +90,10 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [ ] Run local install, lint, type-check and production build.
 - [ ] Verify responsive layouts on mobile, tablet and desktop.
 - [ ] Test home, category, search, product detail and supplier offer views.\n- [ ] Validate catalog search/category filters, product detail pages and product-to-quote prefill after CI and local frontend testing.
-- [ ] Build customer account/profile and order/quote history views.
+- [ ] Build customer account/profile and order/quote history views (profile page and authenticated `/me` API implemented; quote history remains pending because inquiries are not yet linked to customer accounts).
 - [ ] Build a dedicated cart and request-for-quote flow (current product inquiry is captured through the contact-message endpoint; confirm quote-first MVP scope before expanding).
 - [ ] Build supplier dashboard for profile and offers (profile status, own-offer listing and offer creation implemented; inquiry/order management remains pending CI and testing).
-- [ ] Build admin dashboard for supplier review, products, categories and orders.
+- [ ] Build admin dashboard for supplier review and product creation (implemented; order management, product editing and category management remain pending CI and role-based testing).
 - [ ] Add loading, empty, validation, error and retry states.
 - [ ] Add SEO metadata, canonical URLs, sitemap, robots rules and structured data where appropriate.
 - [ ] Add analytics and consent/privacy review before enabling tracking.
