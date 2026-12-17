@@ -1,6 +1,6 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-17 (Neon schema and Flyway baseline configured)
+Last updated: 2026-12-17 (catalog search and product quote prefill implemented; CI pending)
 
 This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
 
@@ -11,7 +11,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [x] Draft PR #1 opened: https://github.com/chandramcsr/buildsupply/pull/1
 - [x] CI workflow execution and frontend/backend build results verified (application-code snapshot `d62399b` (the subsequent commit only updates this tracker); frontend and backend jobs passed).
 - [x] Existing Sanchay Neon project selected; isolated `buildsupply` database created and six application tables plus eight seed categories deployed and verified on its `production` branch. Flyway baseline configuration is committed; application connectivity and Hibernate validation remain unverified.
-- [ ] MVP tested end-to-end.
+- [ ] MVP tested end-to-end. Local Neon/Spring Boot verification is intentionally deferred until the frontend flows are ready for integrated testing.
 - [ ] Hosting/deployment selected, costed and completed.
 
 ## 1. Immediate engineering / CI
@@ -89,9 +89,9 @@ This is the central working backlog for BuildSupply. Use this file as the source
 
 - [ ] Run local install, lint, type-check and production build.
 - [ ] Verify responsive layouts on mobile, tablet and desktop.
-- [ ] Test home, category, search, product detail and supplier offer views.
+- [ ] Test home, category, search, product detail and supplier offer views.\n- [ ] Validate newly added catalog search/category filters and product-to-quote prefill after CI and local frontend testing.
 - [ ] Build customer account/profile and order/quote history views.
-- [ ] Build cart and request-for-quote flow (confirm MVP transaction model before implementation).
+- [ ] Build a dedicated cart and request-for-quote flow (current product inquiry is captured through the contact-message endpoint; confirm quote-first MVP scope before expanding).
 - [ ] Build supplier dashboard for profile, offers and inquiry/order management.
 - [ ] Build admin dashboard for supplier review, products, categories and orders.
 - [ ] Add loading, empty, validation, error and retry states.
