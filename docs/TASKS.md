@@ -1,6 +1,6 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-17 (CI and Neon schema verified)
+Last updated: 2026-12-17 (Neon schema and Flyway baseline configured)
 
 This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
 
@@ -10,7 +10,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [x] CI workflow added on `chore/ci-build-validation` (commit `d43b09d`).
 - [x] Draft PR #1 opened: https://github.com/chandramcsr/buildsupply/pull/1
 - [x] CI workflow execution and frontend/backend build results verified (application-code snapshot `d62399b` (the subsequent commit only updates this tracker); frontend and backend jobs passed).
-- [x] Existing Sanchay Neon project selected; isolated `buildsupply` database created and six application tables plus eight seed categories deployed and verified on its `production` branch. Backend/Flyway application connectivity remains unverified.
+- [x] Existing Sanchay Neon project selected; isolated `buildsupply` database created and six application tables plus eight seed categories deployed and verified on its `production` branch. Flyway baseline configuration is committed; application connectivity and Hibernate validation remain unverified.
 - [ ] MVP tested end-to-end.
 - [ ] Hosting/deployment selected, costed and completed.
 
@@ -31,9 +31,10 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [x] Confirm the intended Neon project/database and create isolated `buildsupply` database within the existing Sanchay Neon project (shared project, separate database).
 - [x] Apply initial BuildSupply schema to the isolated database and verify six tables: `app_users`, `suppliers`, `categories`, `products`, `supplier_offers`, `contact_messages`.
 - [x] Verify eight initial catalog categories were inserted by the migration.
-- [ ] Configure pooled JDBC URL, username and password through environment secrets.
+- [x] Configure Flyway baseline-on-migrate at version 1 to recognize the already-deployed schema without recreating tables; empty databases still run V1.
+- [ ] Configure pooled JDBC URL, username and password through local/deployment environment secrets.
 - [ ] Verify backend can connect to Neon from local development.
-- [ ] Run Flyway migration through the Spring Boot application and verify Flyway history.
+- [ ] Verify Flyway baseline/history through the Spring Boot application.
 - [ ] Verify Hibernate schema validation succeeds.
 - [ ] Test CRUD and constraints for users, suppliers, categories, products, offers and contact inquiries.
 - [ ] Add indexes and query/pagination review for catalog and supplier-offer lookups.
