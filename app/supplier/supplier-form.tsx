@@ -10,7 +10,7 @@ const inr = (paise: number) => new Intl.NumberFormat('en-IN', { style: 'currency
 export default function SupplierForm() {
   const [businessName,setBusinessName]=useState(''); const [gstin,setGstin]=useState(''); const [phone,setPhone]=useState(''); const [city,setCity]=useState(''); const [state,setState]=useState('');
   const [profile,setProfile]=useState<Profile|null>(null); const [offers,setOffers]=useState<Offer[]>([]); const [products,setProducts]=useState<Product[]>([]);
-  const [error,setError]=useState(''); const [notice,setNotice]=useState(''); const [busy,setBusy]=useState(false); const [loading,setLoading]=useState(true);
+  const [error,setError]=useState(''); const [authMessage,setAuthMessage]=useState(''); const [notice,setNotice]=useState(''); const [busy,setBusy]=useState(false); const [loading,setLoading]=useState(true);
   const [productId,setProductId]=useState(''); const [price,setPrice]=useState(''); const [minimum,setMinimum]=useState('1'); const [quantity,setQuantity]=useState('0'); const [unit,setUnit]=useState(''); const [pincodes,setPincodes]=useState(''); const [leadTime,setLeadTime]=useState('');
 
   const loadOffers = useCallback(async () => {
@@ -37,7 +37,11 @@ export default function SupplierForm() {
           if (!active) return;
           if (offerResponse.ok) setOffers(Array.isArray(offerData) ? offerData : []);
           if (productResponse.ok && Array.isArray(productData.products)) setProducts(productData.products);
-        } else if (response.status !== 404 && response.status !== 401) {
+        } else if (response.status === 401) {
+          setAuthMessage('Sign in with a supplier account to submit your business profile and manage offers.');
+        } else if (response.status === 403) {
+          setAuthMessage('This account does not have the supplier role. Create a supplier account or sign in with an existing supplier account.');
+        } else if (response.status !== 404) {
           const data = await response.json().catch(() => ({}));
           throw new Error(data.error || data.message || 'Unable to load supplier profile.');
         }
@@ -84,6 +88,7 @@ export default function SupplierForm() {
   }
 
   if (loading) return <p role="status" className="mt-8 text-sm text-stone-500">Loading your supplier workspace…</p>;
+  if (!profile && authMessage) return <div className="mt-8 rounded-2xl border border-stone-200 bg-white p-6"><p className="text-sm text-stone-600">{authMessage}</p><div className="mt-5 flex flex-wrap gap-3"><a href="/login" className="rounded-xl border border-stone-300 px-4 py-2 text-sm font-bold">Sign in</a><a href="/signup" className="rounded-xl bg-emerald-800 px-4 py-2 text-sm font-bold text-white">Create supplier account</a></div></div>;
   if (!profile) return <form onSubmit={submitProfile} className="mt-8 grid gap-3 sm:grid-cols-2">
     <label className="block sm:col-span-2"><span className="mb-1 block text-sm font-semibold">Business / legal name</span><input required maxLength={200} value={businessName} onChange={e=>setBusinessName(e.target.value)} className={field}/></label>
     <label className="block"><span className="mb-1 block text-sm font-semibold">GSTIN (optional)</span><input maxLength={15} value={gstin} onChange={e=>setGstin(e.target.value.toUpperCase())} className={field}/></label>
