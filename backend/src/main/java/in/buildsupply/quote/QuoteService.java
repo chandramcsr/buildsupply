@@ -24,6 +24,7 @@ public class QuoteService {
     public record SubmitSupplierQuoteInput(String notes,Instant validUntil,List<SupplierQuoteItemInput> items){}
     public record ItemView(UUID id,UUID productId,String productName,BigDecimal quantity,String unit,String notes){}
     public record RequestView(UUID id,String status,String deliveryCity,String deliveryState,String deliveryPincode,String deliveryNotes,String customerNotes,Instant expiresAt,Instant createdAt,List<ItemView> items){}
+    public record SupplierRequestView(UUID id,String status,String deliveryCity,String deliveryState,String deliveryPincode,Instant expiresAt,Instant createdAt,List<ItemView> items){}
     public record SupplierQuoteItemView(UUID requestItemId,String productName,long unitPricePaise,BigDecimal offeredQuantity,Integer leadTimeDays){}
     public record SupplierQuoteView(UUID id,UUID requestId,String supplierBusinessName,String status,String notes,Instant validUntil,Instant createdAt,List<SupplierQuoteItemView> items){}
     public record CustomerRequestView(RequestView request,List<SupplierQuoteView> responses){}
@@ -64,10 +65,10 @@ public class QuoteService {
         return owned.stream().map(q->new CustomerRequestView(view(q),responseMap.getOrDefault(q.getId(),List.of()))).toList();
     }
     @Transactional
-    public List<RequestView> openRequests(UUID userId){
+    public List<SupplierRequestView> openRequests(UUID userId){
         Supplier supplier=suppliers.findByUser_Id(userId).orElseThrow(()->new ResponseStatusException(HttpStatus.FORBIDDEN,"Supplier profile required"));
         if(supplier.getStatus()!=SupplierStatus.VERIFIED)throw new ResponseStatusException(HttpStatus.FORBIDDEN,"Only verified suppliers can view quote requests");
-        return requests.findOpenRequests().stream().map(this::view).toList();
+        return requests.findOpenRequests().stream().map(q->new SupplierRequestView(q.getId(),q.getStatus(),q.getDeliveryCity(),q.getDeliveryState(),q.getDeliveryPincode(),q.getExpiresAt(),q.getCreatedAt(),q.getItems().stream().map(i->new ItemView(i.getId(),i.getProduct().getId(),i.getProduct().getName(),i.getRequestedQuantity(),i.getUnit(),null)).toList())).toList();
     }
     @Transactional
     public List<SupplierQuoteView> mySupplierQuotes(UUID userId){
