@@ -19,7 +19,7 @@ public class QuoteController {
     @PostMapping("/quotes/{requestId}/accept/{supplierQuoteId}")
     public QuoteService.CustomerRequestView accept(Authentication auth,@PathVariable UUID requestId,@PathVariable UUID supplierQuoteId){return service.accept(userId(auth),requestId,supplierQuoteId);}
     @GetMapping("/suppliers/quote-requests")
-    public List<QuoteService.RequestView> open(Authentication auth){return service.openRequests(userId(auth));}
+    public List<QuoteService.SupplierRequestView> open(Authentication auth){return service.openRequests(userId(auth));}
     @GetMapping("/suppliers/quotes")
     public List<QuoteService.SupplierQuoteView> supplierQuotes(Authentication auth){return service.mySupplierQuotes(userId(auth));}
     @PostMapping("/suppliers/quote-requests/{requestId}/quotes") @ResponseStatus(HttpStatus.CREATED)
