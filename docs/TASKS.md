@@ -1,6 +1,6 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-17 (supplier, admin and customer workspace increment; CI pending)
+Last updated: 2026-12-17 (quote lifecycle schema drafted; CI pending)
 
 This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
 
@@ -49,7 +49,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [ ] Add product search by name, category, brand/specification and location as MVP scope requires.
 - [ ] Add supplier offer fields and rules: MOQ, unit, price tiers, stock/availability, delivery area, lead time and validity.
 - [ ] Validate money/quantity precision and integer-paise handling consistently.
-- [ ] Add order/quote domain and lifecycle APIs.
+- [ ] Add order/quote domain and lifecycle APIs (quote request schema drafted in V2; backend APIs and authorization remain pending).
 - [ ] Add inventory/stock reservation and concurrency protection before accepting orders.
 - [ ] Add delivery/pickup options, serviceability and delivery-charge rules.
 - [ ] Add idempotency for order/payment-related write operations.
@@ -91,8 +91,8 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [ ] Verify responsive layouts on mobile, tablet and desktop.
 - [ ] Test home, category, search, product detail and supplier offer views.
 - [ ] Validate catalog search/category filters, product detail pages and product-to-quote prefill after CI and local frontend testing.
-- [ ] Build customer account/profile and order/quote history views (profile page and authenticated `/me` API implemented; quote history remains pending because inquiries are not yet linked to customer accounts).
-- [ ] Build a dedicated cart and request-for-quote flow (current product inquiry is captured through the contact-message endpoint; confirm quote-first MVP scope before expanding).
+- [ ] Build customer account/profile and quote history views (profile page and authenticated `/me` API implemented; quote history awaits quote APIs).
+- [ ] Build a dedicated request-for-quote flow (V2 quote schema drafted; customer UI and API remain pending).
 - [ ] Build supplier dashboard for profile and offers (profile status, own-offer listing and offer creation implemented; inquiry/order management remains pending CI and testing).
 - [ ] Build admin dashboard for supplier review and product creation (implemented; order management, product editing and category management remain pending CI and role-based testing).
 - [ ] Add loading, empty, validation, error and retry states.
@@ -161,7 +161,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 ## Suggested execution order
 
 1. Finish CI validation for the current frontend/backend changes.
-2. Add customer quote history and supplier inquiry management with a proper customer-to-inquiry relationship.
+2. Implement quote request and supplier response APIs against the drafted V2 schema, with customer/supplier ownership checks and tests; then add customer quote history and supplier inquiry management.
 3. Add supplier offer edit/pause controls and admin product edit/category management.
 4. Run local frontend journeys for customer, supplier and admin roles.
 5. Configure Neon secrets locally, start Spring Boot and verify database connectivity.
