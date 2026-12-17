@@ -1,0 +1,48 @@
+@base = http://localhost:8080
+@token = paste-access-token-here
+
+### Health
+GET {{base}}/actuator/health
+
+### Register a customer (change role to SUPPLIER for a supplier account)
+POST {{base}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "buyer@example.com",
+  "password": "ReplaceWithAStrongPassword",
+  "fullName": "Demo Buyer",
+  "role": "CUSTOMER"
+}
+
+### Login
+POST {{base}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "buyer@example.com",
+  "password": "ReplaceWithAStrongPassword"
+}
+
+### Public categories
+GET {{base}}/api/v1/categories
+
+### Public products
+GET {{base}}/api/v1/products
+
+### Create supplier profile (SUPPLIER token)
+POST {{base}}/api/v1/suppliers/register
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "businessName": "Example Building Materials",
+  "gstin": "",
+  "phone": "+91XXXXXXXXXX",
+  "city": "Hyderabad",
+  "state": "Telangana"
+}
+
+### Current supplier profile
+GET {{base}}/api/v1/suppliers/me
+Authorization: Bearer {{token}}
