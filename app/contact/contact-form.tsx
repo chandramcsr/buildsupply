@@ -8,10 +8,12 @@ export default function ContactForm() {
   const [message, setMessage] = useState('');
 
   useEffect(() => {
-    const product = new URLSearchParams(window.location.search).get('product');
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get('product');
+    const supplier = params.get('supplier');
     if (product) {
       setSubject(`Pricing request: ${product.slice(0, 140)}`);
-      setMessage(`I'm interested in ${product}. Please share your available supplier options, bulk pricing, minimum order quantity and delivery details.\n\nProject quantity:\nDelivery city / pincode:\nPreferred delivery date:`);
+      setMessage(`I'm interested in ${product}${supplier ? ` from ${supplier}` : ''}. Please confirm pricing, minimum order quantity, availability and delivery details.\n\nProject quantity:\nDelivery city / pincode:\nPreferred delivery date:`);
     }
   }, []);
 
