@@ -1,6 +1,6 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-17
+Last updated: 2026-12-17 (CI verified)
 
 This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
 
@@ -9,15 +9,15 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [x] Initial MVP code committed to `main` (69 files; commit `d4e6b66`).
 - [x] CI workflow added on `chore/ci-build-validation` (commit `d43b09d`).
 - [x] Draft PR #1 opened: https://github.com/chandramcsr/buildsupply/pull/1
-- [ ] CI workflow execution and frontend/backend build results verified.
+- [x] CI workflow execution and frontend/backend build results verified (latest PR head `d62399b`; frontend and backend jobs passed).
 - [ ] Neon connection and database migrations verified in a real environment.
 - [ ] MVP tested end-to-end.
 - [ ] Hosting/deployment selected, costed and completed.
 
 ## 1. Immediate engineering / CI
 
-- [ ] Check why the new GitHub Actions workflow has not produced a run; confirm workflow is enabled and PR event is eligible.
-- [ ] Trigger or otherwise obtain a real CI run for PR #1.
+- [x] Confirm GitHub Actions workflow is enabled and PR event is eligible.
+- [x] Trigger CI for PR #1 and verify frontend and backend jobs passed on the latest PR head.
 - [ ] Fix frontend dependency, lint or Next.js production-build failures.
 - [ ] Fix Maven compile, test or packaging failures.
 - [ ] Add a committed frontend lockfile and switch CI to deterministic `npm ci` (after confirming package manager/version).
