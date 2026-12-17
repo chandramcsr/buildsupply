@@ -3,15 +3,20 @@
 Java 21, Spring Boot 3.5, Spring Security, JWT, Spring Data JPA, Flyway and Neon PostgreSQL.
 
 ## Configure Neon
-1. Open the existing project in Neon Console and copy the **pooled** connection details (host includes `-pooler`).
-2. Configure a JDBC URL in this format: `jdbc:postgresql://<pooled-host>/<database>?sslmode=require`.
-3. Set `DATABASE_USERNAME` and `DATABASE_PASSWORD` separately from the Neon connection details.
-4. Set `APP_JWT_SECRET` to a cryptographically random secret of at least 32 bytes.
-5. Never commit `.env` or expose these values in frontend variables.
 
-Copy `.env.example` to `.env`, then load it in your shell before running Spring Boot:
+1. Open the existing Neon project and select the dedicated `buildsupply` database on the `production` branch.
+2. Copy the **pooled** connection details (the hostname includes `-pooler`).
+3. Set `DATABASE_URL` in JDBC format: `jdbc:postgresql://<pooled-host>/buildsupply?sslmode=require`.
+4. Set `DATABASE_USERNAME` and `DATABASE_PASSWORD` from Neon separately.
+5. Set `APP_JWT_SECRET` to a cryptographically random secret of at least 32 bytes.
+6. Never commit `.env` or expose these values in frontend variables.
+
+Copy `.env.example` to `.env`, replace the placeholders with your Neon credentials and a strong JWT secret, then load it in your shell before running Spring Boot:
 
 ```bash
+cp .env.example .env
+# Edit .env and enter the Neon pooled host, database username/password,
+# and a randomly generated APP_JWT_SECRET.
 set -a
 source .env
 set +a
@@ -21,6 +26,7 @@ mvn spring-boot:run
 Alternatively, `docker compose up --build` reads the backend `.env` file.
 
 ## Run locally
+
 Requires Java 21 and Maven 3.9+.
 
 ```bash
@@ -28,7 +34,19 @@ cd backend
 mvn spring-boot:run
 ```
 
-Flyway applies `src/main/resources/db/migration/V1__initial_schema.sql` automatically. Hibernate uses `ddl-auto=validate`; it will not generate or mutate tables.
+Flyway applies `src/main/resources/db/migration/V1__initial_schema.sql` automatically on an empty database. The initial schema for the dedicated Neon `buildsupply` database was applied directly before the application was connected. Therefore, Flyway is configured with `baseline-on-migrate=true` and `baseline-version=1`: it baselines a non-empty schema at V1 instead of trying to recreate existing tables, while a truly empty database still executes V1. Hibernate uses `ddl-auto=validate`; it does not generate or mutate tables.
+
+Do not point this application at the Sanchay application's existing databases. Use only the isolated `buildsupply` database.
+
+## Verify the connection
+
+After startup, check:
+
+```bash
+curl http://localhost:8080/actuator/health
+```
+
+A healthy response confirms the application started and its configured health checks are passing. Review startup logs for Flyway baseline/migration and Hibernate schema-validation messages. Do not paste connection strings, passwords or JWT secrets into tickets or chat.
 
 ## API endpoints
 - `GET /actuator/health`
@@ -46,6 +64,7 @@ Flyway applies `src/main/resources/db/migration/V1__initial_schema.sql` automati
 - `POST /api/v1/admin/products` – ADMIN creates canonical product master records
 
 ## Admin bootstrap
+
 The first administrator is never created through public signup. For the first controlled backend startup only, set:
 - `BOOTSTRAP_ADMIN_EMAIL`
 - `BOOTSTRAP_ADMIN_PASSWORD` (minimum 16 characters)
@@ -55,8 +74,8 @@ The application creates that ADMIN account only if the email does not already ex
 
 ## Example registration
 ```bash
-curl -X POST http://localhost:8080/api/v1/auth/register \\
-  -H 'Content-Type: application/json' \\
+curl -X POST http://localhost:8080/api/v1/auth/register \
+  -H 'Content-Type: application/json' \
   -d '{"email":"buyer@example.com","password":"change-this-password","fullName":"Demo Buyer","role":"CUSTOMER"}'
 ```
 
