@@ -1,6 +1,6 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-17 (supplier dashboard, admin product/supplier workspace and customer account profile added; CI pending)
+Last updated: 2026-12-17 (supplier, admin and customer workspace increment; CI pending)
 
 This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
 
@@ -89,7 +89,8 @@ This is the central working backlog for BuildSupply. Use this file as the source
 
 - [ ] Run local install, lint, type-check and production build.
 - [ ] Verify responsive layouts on mobile, tablet and desktop.
-- [ ] Test home, category, search, product detail and supplier offer views.\n- [ ] Validate catalog search/category filters, product detail pages and product-to-quote prefill after CI and local frontend testing.
+- [ ] Test home, category, search, product detail and supplier offer views.
+- [ ] Validate catalog search/category filters, product detail pages and product-to-quote prefill after CI and local frontend testing.
 - [ ] Build customer account/profile and order/quote history views (profile page and authenticated `/me` API implemented; quote history remains pending because inquiries are not yet linked to customer accounts).
 - [ ] Build a dedicated cart and request-for-quote flow (current product inquiry is captured through the contact-message endpoint; confirm quote-first MVP scope before expanding).
 - [ ] Build supplier dashboard for profile and offers (profile status, own-offer listing and offer creation implemented; inquiry/order management remains pending CI and testing).
@@ -149,15 +150,23 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [ ] Delivery/fulfillment operating model.
 - [ ] Marketplace revenue model and supplier settlement approach.
 
+## Current implementation increment (2026-12-17)
+
+- [ ] Supplier workspace: profile status, own-offer listing and verified-supplier offer creation implemented; pending frontend CI and end-to-end testing.
+- [ ] Admin workspace: supplier approval/rejection and canonical product creation implemented; pending frontend CI and role-based testing.
+- [ ] Customer account: authenticated profile endpoint and account page implemented; quote history remains pending because inquiries are not yet linked to customer accounts.
+- [ ] Authentication: account profile endpoint now requires a valid authenticated role; customer, supplier and admin sign-in route to their respective workspaces.
+- [ ] Added authenticated Next.js API proxies for supplier offers, admin supplier review/status changes, admin product creation and customer profile.
+
 ## Suggested execution order
 
-1. Get CI running and establish a repeatable green build.
-2. Connect Neon and verify migrations/persistence.
-3. Run and test the existing MVP locally end-to-end.
-4. Close authentication/security gaps and complete supplier/admin workflows.
-5. Finalize the pilot scope and quote/order journey.
-6. Implement the selected transaction, inventory and fulfillment flows.
-7. Deploy a staging environment, test with pilot suppliers/customers, then prepare production.
+1. Finish CI validation for the current frontend/backend changes.
+2. Add customer quote history and supplier inquiry management with a proper customer-to-inquiry relationship.
+3. Add supplier offer edit/pause controls and admin product edit/category management.
+4. Run local frontend journeys for customer, supplier and admin roles.
+5. Configure Neon secrets locally, start Spring Boot and verify database connectivity.
+6. Test the complete frontend → Next.js API routes → Spring Boot → Neon flow.
+7. Finalize pilot scope, hosting cost and staging rollout.
 
 ## Working rules
 
