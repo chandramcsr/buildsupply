@@ -9,7 +9,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [x] Initial MVP code committed to `main` (69 files; commit `d4e6b66`).
 - [x] CI workflow added on `chore/ci-build-validation` (commit `d43b09d`).
 - [x] Draft PR #1 opened: https://github.com/chandramcsr/buildsupply/pull/1
-- [x] CI workflow execution and frontend/backend build results verified (latest PR head `d62399b`; frontend and backend jobs passed).
+- [x] CI workflow execution and frontend/backend build results verified (application-code snapshot `d62399b` (the subsequent commit only updates this tracker); frontend and backend jobs passed).
 - [ ] Neon connection and database migrations verified in a real environment.
 - [ ] MVP tested end-to-end.
 - [ ] Hosting/deployment selected, costed and completed.
