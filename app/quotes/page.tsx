@@ -1,0 +1,3 @@
+import QuoteWorkspace from './quote-workspace';
+export const metadata={title:'Request bulk quotes | BuildSupply',description:'Request prices from verified construction material suppliers.'};
+export default function QuotesPage(){return <main className="mx-auto max-w-6xl px-4 py-12"><p className="text-xs font-bold uppercase tracking-widest text-emerald-800">Customer workspace</p><h1 className="mt-2 text-3xl font-black">Bulk quote requests</h1><p className="mt-3 max-w-2xl text-stone-600">Tell suppliers what materials and quantities you need. Compare their responses in one place.</p><QuoteWorkspace/></main>;}

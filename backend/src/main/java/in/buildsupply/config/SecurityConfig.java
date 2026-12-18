@@ -14,7 +14,8 @@ public class SecurityConfig {
     @Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder(12);}
     @Bean SecurityFilterChain filterChain(HttpSecurity http, JwtAuthenticationFilter jwtFilter) throws Exception {
         return http.csrf(csrf->csrf.disable()).cors(Customizer.withDefaults()).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-          .authorizeHttpRequests(a->a.requestMatchers("/actuator/health","/api/v1/auth/**","/api/v1/products/**","/api/v1/categories/**").permitAll()
+          .authorizeHttpRequests(a->a.requestMatchers("/actuator/health","/api/v1/products/**","/api/v1/categories/**").permitAll()
+          .requestMatchers(HttpMethod.POST,"/api/v1/auth/register","/api/v1/auth/login").permitAll()
           .requestMatchers(HttpMethod.POST,"/api/v1/contact").permitAll()
           .requestMatchers(HttpMethod.POST,"/api/v1/suppliers/register").hasRole("SUPPLIER")
           .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")

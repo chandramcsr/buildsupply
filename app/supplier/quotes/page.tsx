@@ -1,0 +1,3 @@
+import SupplierQuotesWorkspace from './supplier-quotes-workspace';
+export const metadata={title:'Supplier quote requests | BuildSupply'};
+export default function SupplierQuotesPage(){return <main className="mx-auto max-w-6xl px-4 py-12"><p className="text-xs font-bold uppercase tracking-widest text-emerald-800">Supplier workspace</p><h1 className="mt-2 text-3xl font-black">Customer quote requests</h1><p className="mt-3 max-w-2xl text-stone-600">Review open requests and send your price and delivery offer.</p><SupplierQuotesWorkspace/></main>;}

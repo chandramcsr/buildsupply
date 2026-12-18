@@ -23,6 +23,10 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+    # V1 and V2 were applied directly to the dedicated Neon database.
+    # Baseline existing non-empty databases at V2; empty databases run V1 and V2.
+    baseline-on-migrate: true
+    baseline-version: 2
 management:
   endpoints:
     web:
