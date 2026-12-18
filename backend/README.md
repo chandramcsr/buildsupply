@@ -56,6 +56,12 @@ A healthy response confirms the application started and its configured health ch
 - `GET /api/v1/products`
 - `GET /api/v1/products/{slug}`
 - `POST /api/v1/contact` – public contact inquiry
+- `POST /api/v1/quotes` – CUSTOMER creates a quote request with one or more product items
+- `GET /api/v1/quotes` – CUSTOMER lists their own quote requests and supplier responses
+- `POST /api/v1/quotes/{requestId}/accept/{supplierQuoteId}` – CUSTOMER accepts a response on their own request
+- `GET /api/v1/suppliers/quote-requests` – VERIFIED SUPPLIER views open quote requests (customer notes/contact details are excluded)
+- `POST /api/v1/suppliers/quote-requests/{requestId}/quotes` – VERIFIED SUPPLIER submits one response per request
+- `GET /api/v1/suppliers/quotes` – VERIFIED SUPPLIER lists their submitted responses
 - `POST /api/v1/suppliers/register` – authenticated SUPPLIER
 - `GET /api/v1/suppliers/me` – authenticated SUPPLIER
 - `POST /api/v1/suppliers/offers` – VERIFIED supplier only
