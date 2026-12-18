@@ -15,7 +15,7 @@ This is the central working backlog. A checked item means it has been implemente
 - [x] V1 base schema and V2 quote lifecycle schema applied to the Neon `production` branch; all ten application tables and V2 constraints were verified read-only.
 - [x] Flyway configured to baseline the pre-existing Neon schema at version 2; Spring Boot startup behavior remains to be verified.
 - [x] CI run #142 passed on commit `b901b06` (frontend production build and backend Maven verify).
-- [ ] Run the expanded frontend lint/type-check/build CI after the CI workflow update in this branch.
+- [ ] Run and pass the expanded frontend lint/type-check/build CI after the CI workflow update in this branch.
 - [ ] Configure local environment secrets, start Spring Boot and verify Neon connectivity, Flyway history and Hibernate schema validation.
 - [ ] Complete local frontend → Next.js API routes → Spring Boot → Neon end-to-end testing.
 - [ ] Choose and cost backend hosting; deployment has not started.
@@ -90,11 +90,11 @@ This is the central working backlog. A checked item means it has been implemente
 ## 5. Supplier and catalog operations
 
 - [x] Supplier profile registration and pending verification status.
-- [x] Supplier workspace with profile status, own offers and offer creation.
+- [x] Supplier workspace with profile status, own offers, offer creation, editing, pause and resume controls (new management APIs; CI and ownership tests pending).
 - [x] Admin supplier review queue with approve/reject actions.
 - [x] Admin canonical product creation.
 - [ ] Add supplier profile editing and document upload.
-- [ ] Add supplier offer edit, pause, expire and stock update workflows.
+- [x] Add supplier offer edit, pause and resume APIs/UI with supplier ownership checks (CI and automated authorization tests pending).\n- [ ] Add offer expiry and stock update policies/workflows.
 - [ ] Define India-specific supplier verification: legal name, GSTIN where applicable, address, bank/payment details and document review.
 - [ ] Define canonical product attributes per launch category (cement grade/brand/pack size; steel grade/diameter/brand, etc.).
 - [ ] Add admin product editing, category and attribute management.
