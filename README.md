@@ -21,7 +21,7 @@ India-first construction materials wholesale marketplace. Working brand name: **
 - Customer and supplier registration/login, authenticated account profile and role-specific workspaces.
 - Supplier onboarding with PENDING verification; only VERIFIED suppliers can publish offers or respond to quote requests.
 - Admin supplier approval/rejection and canonical product creation.
-- Customer multi-item quote request creation, request history and supplier response acceptance.
+- Customer quote request creation (first-release UI: one product per request; API/schema support multiple items), request history and supplier response acceptance.
 - Supplier quote inbox, response submission and submitted-response history.
 - Quote lifecycle backend enforces customer ownership, verified supplier access, request-item isolation, one response per supplier/request, expiry checks and serialized request acceptance.
 - Flyway V1 and V2 schemas are present in the dedicated Neon database; V2 adds quote requests, request items, supplier quotes and supplier quote items.
