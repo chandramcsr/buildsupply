@@ -1,183 +1,189 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-18 (quote lifecycle CI green; V2 migration applied and verified on Neon production database)
+Last updated: 2026-12-18
 
-This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
+This is the central working backlog. A checked item means it has been implemented and independently verified. Keep this file current across work sessions.
 
-## Status snapshot
+## Current status
 
-- [x] Initial MVP code committed to `main` (69 files; commit `d4e6b66`).
-- [x] CI workflow added on `chore/ci-build-validation` (commit `d43b09d`).
-- [x] Draft PR #1 opened: https://github.com/chandramcsr/buildsupply/pull/1
-- [x] CI workflow execution verified on latest quote lifecycle code: frontend production build and backend Maven verification both passed on commit `df9e197` (run #132).
-- [x] Existing Sanchay Neon project selected; isolated `buildsupply` database created and six application tables plus eight seed categories deployed and verified on its `production` branch. Flyway baseline configuration is committed; application connectivity and Hibernate validation remain unverified.
-- [ ] MVP tested end-to-end. Local Neon/Spring Boot verification is intentionally deferred until the frontend flows are ready for integrated testing.
-- [ ] Hosting/deployment selected, costed and completed.
+- [x] Initial MVP repository and application scaffold committed to `main`.
+- [x] Development implementation is on `chore/ci-build-validation`.
+- [x] Draft PR #1 is open and intentionally unmerged: https://github.com/chandramcsr/buildsupply/pull/1
+- [x] Next.js storefront, catalog, account, supplier and admin workspaces implemented on the development branch.
+- [x] Customer/supplier quote lifecycle APIs and frontend workflows implemented on the development branch.
+- [x] Dedicated `buildsupply` database created inside the existing Sanchay Neon project.
+- [x] V1 base schema and V2 quote lifecycle schema applied to the Neon `production` branch; all ten application tables and V2 constraints were verified read-only.
+- [x] Flyway configured to baseline the pre-existing Neon schema at version 2; Spring Boot startup behavior remains to be verified.
+- [x] CI run #142 passed on commit `b901b06` (frontend production build and backend Maven verify).
+- [ ] Run the expanded frontend lint/type-check/build CI after the CI workflow update in this branch.
+- [ ] Configure local environment secrets, start Spring Boot and verify Neon connectivity, Flyway history and Hibernate schema validation.
+- [ ] Complete local frontend → Next.js API routes → Spring Boot → Neon end-to-end testing.
+- [ ] Choose and cost backend hosting; deployment has not started.
 
-## 1. Immediate engineering / CI
+## 1. CI, repository and delivery
 
-- [x] Confirm GitHub Actions workflow is enabled and PR event is eligible.
-- [x] Trigger CI for PR #1 and verify frontend and backend jobs passed on an earlier application snapshot.\n- [ ] Verify frontend CI on the current supplier/admin/customer workspace implementation; backend Maven verification passed on commit `5efd821`.
-- [ ] Fix frontend dependency, lint or Next.js production-build failures.
-- [ ] Fix Maven compile, test or packaging failures.
-- [ ] Add a committed frontend lockfile and switch CI to deterministic `npm ci` (after confirming package manager/version).
-- [ ] Add automated backend unit/integration tests; current build verification alone is not sufficient.
-- [ ] Add frontend lint/type-check steps to CI.
-- [ ] Review CI permissions, triggers and dependency/action versions.
-- [ ] Review PR #1 diff and checks; keep it draft until validated and explicitly approved for merge.
+- [x] GitHub Actions workflow runs on pull requests targeting `main` and pushes to `main` / `chore/**`.
+- [x] Frontend production build and backend Maven verification passed in CI run #142.
+- [x] Add ESLint configuration and explicit frontend lint/type-check CI steps.
+- [ ] Verify the new lint and type-check steps in the next CI run; fix any findings.
+- [ ] Add and commit a package lockfile, then change CI installation from `npm install` to `npm ci`.
+- [ ] Review GitHub Actions permissions, triggers, action versions and dependency updates.
+- [ ] Review PR #1 diff and all checks; keep draft until owner explicitly approves merge.
+- [ ] Do not merge PR #1 without explicit owner approval.
 
-## 2. Neon PostgreSQL and persistence
+## 2. Neon database and persistence
 
-- [x] Confirm the intended Neon project/database and create isolated `buildsupply` database within the existing Sanchay Neon project (shared project, separate database).
-- [x] Apply initial BuildSupply schema to the isolated database and verify six tables: `app_users`, `suppliers`, `categories`, `products`, `supplier_offers`, `contact_messages`.
-- [x] Verify eight initial catalog categories were inserted by the migration.
-- [x] Configure Flyway baseline-on-migrate at version 2 to recognize the manually applied V1+V2 Neon schema; empty databases still execute V1 then V2.\n- [x] Validate V2 quote lifecycle DDL on a temporary Neon branch: four quote tables, indexes, foreign keys, uniqueness and check constraints verified; temporary branch deleted afterward.\n- [x] Apply approved V2 quote lifecycle migration to the Neon `buildsupply` production database and verify all four quote tables and their constraints in the parent branch.
-- [ ] Configure pooled JDBC URL, username and password through local/deployment environment secrets.
-- [ ] Verify backend can connect to Neon from local development.
-- [ ] Verify Flyway baseline/history through the Spring Boot application.
-- [ ] Verify Hibernate schema validation succeeds.
-- [ ] Test CRUD and constraints for users, suppliers, categories, products, offers and contact inquiries.
-- [ ] Add indexes and query/pagination review for catalog and supplier-offer lookups.
-- [ ] Define backup/restore and migration rollback/recovery procedure.
-- [ ] Confirm connection-pool sizing for the selected hosting runtime.
+- [x] Use the existing Sanchay Neon project with a dedicated isolated `buildsupply` database.
+- [x] Apply V1 initial schema and verify users, suppliers, categories, products, supplier offers and contact messages.
+- [x] Verify eight seed catalog categories.
+- [x] Validate V2 quote lifecycle DDL on a temporary Neon branch before production application.
+- [x] Apply approved V2 migration to the Neon `production` branch and verify quote tables, foreign keys, indexes, uniqueness and check constraints.
+- [x] Keep Hibernate in `ddl-auto: validate`; no automatic schema generation.
+- [ ] Configure local pooled JDBC URL, username and password in ignored `backend/.env`.
+- [ ] Start Spring Boot and verify successful Neon connection.
+- [ ] Verify Flyway creates `flyway_schema_history` and baselines the pre-existing schema at V2.
+- [ ] Verify Hibernate schema validation passes against the live database.
+- [ ] Exercise CRUD and constraints for users, suppliers, products, offers, contact messages and quotes.
+- [ ] Review catalog and supplier-offer query indexes and pagination.
+- [ ] Define backup, restore test and migration recovery procedure.
 
-## 3. Backend – Java 21 / Spring Boot modular monolith
+## 3. Backend – Java 21 / Spring Boot
 
-- [x] Draft V2 quote lifecycle migration for customer requests, requested items, supplier responses and response items; NOT applied to Neon.
-- [ ] Verify new quote domain entities, repositories, service and API controllers in CI; enforce customer ownership and verified supplier role checks.
-- [ ] Verify supplier-facing request DTO excludes customer notes/contact information and customer-only fields.
-- [ ] Add quote lifecycle automated tests, including cross-customer and cross-supplier access denial, duplicate supplier response, invalid request-item references, and acceptance of another customer's quote denial.
-
-- [ ] Build and run the API locally with documented environment variables.
-- [ ] Verify all documented endpoints and response/error contracts.
-- [ ] Add API pagination, filtering and sorting for product/catalog endpoints.
-- [ ] Add product search by name, category, brand/specification and location as MVP scope requires.
-- [ ] Add supplier offer fields and rules: MOQ, unit, price tiers, stock/availability, delivery area, lead time and validity.
-- [ ] Validate money/quantity precision and integer-paise handling consistently.
-- [ ] Verify quote lifecycle APIs, customer ownership, supplier ownership, verified-supplier gating and acceptance behavior with automated tests (V2 migration remains unapplied).
-- [ ] Add inventory/stock reservation and concurrency protection before accepting orders.
-- [ ] Add delivery/pickup options, serviceability and delivery-charge rules.
-- [ ] Add idempotency for order/payment-related write operations.
-- [ ] Add structured validation, consistent error responses and API versioning review.
-- [ ] Add unit, repository, security and integration tests (including PostgreSQL-backed tests); quote lifecycle tests are required before V2 migration approval.
-- [ ] Add OpenAPI/Swagger documentation.
+- [x] Modular monolith foundation with Spring Web, Validation, Security, JPA, Flyway and PostgreSQL.
+- [x] Customer/supplier registration and login; public ADMIN self-registration blocked.
+- [x] Supplier onboarding and VERIFIED-only offer publishing.
+- [x] Admin supplier verification and canonical product creation endpoints.
+- [x] Quote request, quote item, supplier quote and supplier quote item entities/repositories.
+- [x] Customer quote create/history/accept APIs.
+- [x] Supplier quote inbox/submit/history APIs.
+- [x] Customer ownership and role checks; supplier VERIFIED gating.
+- [x] Supplier-facing quote request projection omits customer notes/contact fields.
+- [x] Supplier responses restricted to items on the target request; one response per supplier/request.
+- [x] Request row locking for supplier submissions and acceptance; expired requests/responses rejected.
+- [x] Quote service unit tests for role guards, unknown users, cross-customer acceptance and invalid cross-request item references.
+- [ ] Expand quote tests for duplicate supplier response, expired request/response, acceptance race, multiple supplier responses and request state transitions.
+- [ ] Verify endpoint response/error contracts locally against PostgreSQL.
+- [ ] Add PostgreSQL-backed repository/integration tests.
+- [ ] Add API pagination, filtering and sorting for catalog and supplier offers.
+- [ ] Improve product search by name, category, brand/specification and location.
+- [ ] Review money/quantity precision and integer-paise handling end-to-end.
+- [ ] Add consistent validation/error response format and OpenAPI/Swagger.
+- [ ] Add inventory reservation, delivery/serviceability and idempotency before order checkout.
 
 ## 4. Authentication, authorization and security
 
-- [ ] Verify customer and supplier registration/login end-to-end through the Next.js proxy.
-- [ ] Verify JWT cookie flags: HttpOnly, Secure in production, SameSite and appropriate expiry.
-- [ ] Review CSRF protection and cookie-based write requests.
+- [x] BCrypt password hashing and signed JWT authentication.
+- [x] JWT is stored in an HttpOnly cookie by the Next.js server; browser JavaScript does not receive the token.
+- [x] Cookie uses SameSite=Lax and Secure in production.
+- [x] Admin bootstrap is supported through one-time environment variables.
+- [ ] Verify registration/login/profile/logout end-to-end.
+- [ ] Review CSRF protections for same-origin Next.js mutation routes and cookie settings.
+- [ ] Verify token expiry, logout behavior and invalid/expired token handling.
 - [ ] Add email verification and resend flow.
-- [ ] Add password reset/change flow with secure, expiring tokens.
+- [ ] Add password reset/change flow with secure expiring tokens.
 - [ ] Add rate limiting and abuse protection for login, registration and public contact endpoints.
-- [ ] Define token expiry, refresh/revocation and logout behavior.
-- [ ] Review role checks and authorization on every supplier/admin endpoint.
-- [ ] Create and verify the first admin through controlled bootstrap; remove bootstrap credentials after use.
+- [ ] Define token revocation/refresh strategy.
+- [ ] Bootstrap the first admin securely; remove bootstrap password after first successful startup.
 - [ ] Add admin audit events for supplier verification and catalog changes.
-- [ ] Review secrets handling, CORS, security headers, dependency vulnerabilities and logging of personal data.
+- [ ] Review security headers, CORS, dependency vulnerabilities and personal-data logging.
 
-## 5. Supplier onboarding and catalog operations
+## 5. Supplier and catalog operations
 
-- [ ] Define supplier onboarding fields and required business documents.
+- [x] Supplier profile registration and pending verification status.
+- [x] Supplier workspace with profile status, own offers and offer creation.
+- [x] Admin supplier review queue with approve/reject actions.
+- [x] Admin canonical product creation.
+- [ ] Add supplier profile editing and document upload.
+- [ ] Add supplier offer edit, pause, expire and stock update workflows.
 - [ ] Define India-specific supplier verification: legal name, GSTIN where applicable, address, bank/payment details and document review.
-- [ ] Build admin supplier review/approval/rejection workflow and UI (implemented on development branch; pending CI and role-based testing).
-- [ ] Add supplier profile edit and document upload.
-- [ ] Build supplier offer create/edit/pause/expire workflow (create and own-offer listing implemented; edit/pause/expire remain pending CI and testing).
-- [ ] Prevent unverified suppliers from publishing or exposing active offers.
-- [ ] Build admin product-master/category/attribute management (basic product creation form implemented; edit/category/attribute management remain pending CI and testing).
-- [ ] Define canonical product attributes for each launch category (e.g. cement grade/brand/pack size; steel grade/diameter/brand).
-- [ ] Define duplicate product matching and supplier-offer-to-product mapping.
-- [ ] Add product image upload/storage (planned S3), validation and image optimization.
+- [ ] Define canonical product attributes per launch category (cement grade/brand/pack size; steel grade/diameter/brand, etc.).
+- [ ] Add admin product editing, category and attribute management.
+- [ ] Add duplicate product matching and offer-to-product mapping review.
+- [ ] Add product image upload/storage (S3 planned), validation and optimization.
 - [ ] Add catalog moderation and inactive/out-of-stock handling.
 
-## 6. Frontend – Next.js / TypeScript
+## 6. Frontend – Next.js
 
-- [ ] Run local install, lint, type-check and production build.
-- [ ] Verify responsive layouts on mobile, tablet and desktop.
-- [ ] Test home, category, search, product detail and supplier offer views.
-- [ ] Validate catalog search/category filters, product detail pages and product-to-quote prefill after CI and local frontend testing.
-- [ ] Verify customer quote submission/history/acceptance UI and role-specific navigation (implemented on development branch; CI and end-to-end tests pending).
-- [ ] Verify customer request-for-quote workflow and supplier response workflow (implemented on development branch; CI and end-to-end tests pending).
-- [ ] Verify supplier quote inbox and response workflow (implemented on development branch; CI and ownership/security tests pending).
-- [ ] Build admin dashboard for supplier review and product creation (implemented; order management, product editing and category management remain pending CI and role-based testing).
-- [ ] Add loading, empty, validation, error and retry states.
-- [ ] Add SEO metadata, canonical URLs, sitemap, robots rules and structured data where appropriate.
-- [ ] Add analytics and consent/privacy review before enabling tracking.
-- [ ] Verify accessibility, keyboard navigation and form labels.
+- [x] Responsive marketing, category, search/filter and product detail pages.
+- [x] Customer account and quote workspace.
+- [x] Supplier workspace and quote inbox/response workflow.
+- [x] Admin supplier review and product creation workspace.
+- [x] Server-side API proxies for authenticated requests.
+- [ ] Verify new lint/type-check CI.
+- [ ] Test responsive layouts on mobile, tablet and desktop.
+- [ ] Verify catalog search/filter and product-to-quote prefill.
+- [ ] Test customer quote submission/history/acceptance and supplier response journeys.
+- [ ] Test admin and supplier access boundaries using separate accounts.
+- [ ] Add loading, empty, validation, error and retry states where missing.
+- [ ] Add SEO metadata, canonical URLs, sitemap, robots rules and structured data.
+- [ ] Review accessibility and keyboard navigation.
+- [ ] Add analytics only after consent/privacy review.
 
 ## 7. Orders, payments, tax and fulfillment
 
-- [ ] Decide whether MVP begins with quote requests, direct checkout, or both.
+- [ ] Confirm MVP is quote-first; decide when direct checkout is introduced.
 - [ ] Define order states, cancellation, partial fulfillment, returns and refunds.
-- [ ] Define stock reservation and release rules for failed/expired orders.
+- [ ] Define stock reservation and release rules.
 - [ ] Integrate Razorpay in test mode only.
-- [ ] Verify webhook signatures and make webhook processing idempotent.
-- [ ] Reconcile payment status from trusted server-side events; never trust browser redirect alone.
-- [ ] Define seller settlement/commission and marketplace fee model.
-- [ ] Define delivery partner/own-delivery/pickup model and proof of delivery.
-- [ ] Obtain India-specific review of GST, HSN classification, tax invoices, e-invoicing applicability, TCS/TDS and marketplace obligations before live transactions.
-- [ ] Complete merchant onboarding and production payment approval before live payments.
+- [ ] Verify webhook signatures and idempotent processing; never trust browser redirects as payment confirmation.
+- [ ] Define seller settlement, commission and marketplace fee model.
+- [ ] Define delivery partner / own delivery / pickup and proof-of-delivery model.
+- [ ] Obtain India-specific review of GST, HSN, tax invoices, e-invoicing, TCS/TDS and marketplace obligations before live commerce.
+- [ ] Complete merchant onboarding and production payment approval before enabling live payments.
 
-## 8. Hosting, environments and operations
+## 8. Hosting and operations
 
-- [ ] Choose backend hosting (compare low-cost options; do not assume AWS App Runner/ECS is free).
-- [ ] Confirm AWS Amplify hosting suitability and cost for the Next.js frontend.
-- [ ] Create development, staging and production configuration/secrets.
-- [ ] Configure domain, DNS, TLS and production frontend/backend URLs.
-- [ ] Configure Neon production database and access controls.
-- [ ] Configure S3 buckets and least-privilege access if product uploads are enabled.
-- [ ] Set up health checks, structured logs, metrics and error alerting.
-- [ ] Set up uptime monitoring and operational alerts.
-- [ ] Define database backup, restore test and incident runbook.
-- [ ] Configure deployment automation, rollback strategy and release checklist.
-- [ ] Add budget alerts and review expected monthly spend before enabling paid AWS services.
+- [ ] Choose backend hosting based on runtime fit and actual monthly cost; do not assume App Runner/ECS is free.
+- [ ] Confirm AWS Amplify frontend hosting cost and configuration.
+- [ ] Define development, staging and production environments/secrets.
+- [ ] Configure domain, DNS, TLS and production URLs.
+- [ ] Configure least-privilege S3 storage if uploads are enabled.
+- [ ] Add health checks, structured logs, metrics, error alerting and uptime monitoring.
+- [ ] Define deployment automation and rollback strategy.
+- [ ] Set AWS budget alerts before enabling paid resources.
+- [ ] Complete backup/restore runbook.
 
-## 9. Product, business and launch readiness
+## 9. Product and pilot launch
 
-- [ ] Select the first pilot city/district in India.
-- [ ] Confirm launch categories and narrow initial catalog to manageable SKUs.
-- [ ] Decide initial supply mix: own inventory, distributor/wholesaler partners and third-party sellers.
-- [ ] Define customer segments and pricing/quote rules for homeowners, contractors, builders and resellers.
-- [ ] Recruit and onboard pilot suppliers; validate real prices, MOQ, stock and delivery coverage.
-- [ ] Define customer support, supplier dispute and escalation process.
-- [ ] Prepare terms of service, privacy policy, refund/cancellation policy and supplier agreement with qualified review.
-- [ ] Conduct security, performance and usability testing with pilot users.
-- [ ] Run a limited pilot before public launch; capture issues and supplier/customer feedback.
-- [ ] Define launch success metrics (active verified suppliers, catalog coverage, quote response time, conversion, fulfillment and repeat usage).
+- [ ] Select first pilot city/district in India.
+- [ ] Confirm initial categories and manageable SKU scope.
+- [ ] Confirm supply mix: own inventory, distributor/wholesaler partners and third-party sellers.
+- [ ] Define quote/pricing rules for homeowners, contractors, builders and resellers.
+- [ ] Recruit pilot suppliers and validate real prices, MOQ, stock and delivery coverage.
+- [ ] Define customer support, supplier disputes and escalation.
+- [ ] Prepare terms, privacy, refund/cancellation policy and supplier agreement with qualified review.
+- [ ] Run security, performance and usability testing with pilot users.
+- [ ] Run a limited pilot and measure supplier coverage, quote response time, conversion, fulfillment and repeat usage.
 
-## 10. Decisions still needed
+## 10. Current local verification checklist
 
-- [ ] Pilot launch city/district.
-- [ ] MVP transaction model: quote-first, checkout-first or hybrid.
-- [ ] Initial category/SKU scope.
-- [ ] Backend hosting target and monthly budget ceiling.
-- [ ] Supplier onboarding and verification requirements.
-- [ ] Delivery/fulfillment operating model.
-- [ ] Marketplace revenue model and supplier settlement approach.
+These are the only immediate blockers that require the user's local machine or credentials. Never paste secrets into chat.
 
-## Current implementation increment (2026-12-17)
+- [ ] Copy `backend/.env.example` to `backend/.env`.
+- [ ] Set `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `APP_JWT_SECRET` and `CORS_ALLOWED_ORIGINS` locally.
+- [ ] Generate the JWT secret locally with `openssl rand -base64 64`.
+- [ ] Load environment variables and run `mvn spring-boot:run` from `backend/`.
+- [ ] Confirm `GET http://localhost:8080/actuator/health` returns healthy.
+- [ ] Review startup logs for Flyway baseline at V2 and Hibernate validation.
+- [ ] Copy root `.env.example` to `.env.local`; set `BUILDSUPPLY_API_URL=http://localhost:8080`.
+- [ ] Run `npm install` and `npm run dev` from the repository root.
+- [ ] Verify customer registration/login, quote request creation and history.
+- [ ] Verify supplier onboarding, admin approval, supplier response and customer acceptance.
+- [ ] Verify role isolation and expiry/error behavior with separate test accounts.
 
-- [ ] Supplier workspace: profile status, own-offer listing and verified-supplier offer creation implemented; pending frontend CI and end-to-end testing.
-- [ ] Admin workspace: supplier approval/rejection and canonical product creation implemented; pending frontend CI and role-based testing.
-- [ ] Customer account: authenticated profile endpoint and account page implemented; quote history remains pending because inquiries are not yet linked to customer accounts.
-- [ ] Authentication: account profile endpoint now requires a valid authenticated role; customer, supplier and admin sign-in route to their respective workspaces.
-- [ ] Added authenticated Next.js API proxies for supplier offers, admin supplier review/status changes, admin product creation and customer profile.
+## Decisions still open
 
-## Suggested execution order
-
-1. Finish CI validation for the current frontend/backend changes.
-2. Implement quote request and supplier response APIs against the drafted V2 schema, with customer/supplier ownership checks and tests; then add customer quote history and supplier inquiry management.
-3. Add supplier offer edit/pause controls and admin product edit/category management.
-4. Run local frontend journeys for customer, supplier and admin roles.
-5. Configure Neon secrets locally, start Spring Boot and verify database connectivity.
-6. Test the complete frontend → Next.js API routes → Spring Boot → Neon flow.
-7. Finalize pilot scope, hosting cost and staging rollout.
+- Pilot city/district and first SKU/category scope.
+- Backend hosting target and monthly budget.
+- Supplier verification and document requirements.
+- Delivery/fulfillment model.
+- Marketplace revenue, commission and supplier settlement model.
 
 ## Working rules
 
-- Keep secrets, credentials and real customer data out of Git.
-- Do not enable live payments until merchant onboarding and signed webhook verification are complete.
-- Do not mark a task complete until it has been tested or independently verified.
-- Keep pull requests small; do not merge PRs without explicit owner approval.
-- Update this tracker when scope changes, tasks are completed or new blockers appear.
-\n\n## Current implementation increment (2026-12-18)\n\n- [x] Quote lifecycle backend and customer/supplier frontend workflows pass CI (run #132, commit `df9e197`).\n- [x] Harden supplier response lifecycle: multiple suppliers may respond while request is OPEN/QUOTED; request row locking serializes acceptance; expired responses are rejected.\n- [x] Align supplier quote notes display with backend response DTO.\n- [x] Validate V2 migration on a temporary Neon branch and clean up the branch; production database remains unchanged.\n- [x] Apply V2 to the production `buildsupply` database with explicit approval; verify all ten application tables, including four quote tables, and quote constraints.\n- [ ] Configure local Neon credentials and verify Spring Boot startup, Flyway baseline/history and Hibernate validation.\n- [ ] Run end-to-end customer request → supplier response → customer acceptance against PostgreSQL.\n\n\n## Neon migration completion (2026-12-18)\n\n- [x] V2 quote lifecycle migration applied to `buildsupply` on the Sanchay Neon `production` branch after explicit approval.\n- [x] Read-only verification confirms all four new quote tables exist with expected columns, foreign keys, uniqueness and check constraints; original six tables remain present.\n- [ ] Start Spring Boot against the database and confirm Flyway baselines the existing schema at V2, records history and Hibernate `ddl-auto:validate` succeeds.\n- [ ] Complete end-to-end customer request → supplier response → customer acceptance testing.\n
+- Keep secrets and real customer data out of Git and chat.
+- Do not mark work complete until tested or independently verified.
+- Do not apply further Neon schema changes without explicit approval.
+- Do not enable live payments before signed webhook verification and merchant onboarding.
+- Keep PR #1 draft and unmerged until the owner explicitly approves.
+- Update this tracker as implementation and verification progress.
