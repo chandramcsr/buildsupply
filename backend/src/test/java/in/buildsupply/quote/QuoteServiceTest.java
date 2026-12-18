@@ -67,7 +67,7 @@ class QuoteServiceTest {
         QuoteRequest request=mock(QuoteRequest.class);
         when(users.findById(userId)).thenReturn(Optional.of(customer));
         when(customer.getRole()).thenReturn(Role.CUSTOMER);
-        when(requests.findDetailedById(any())).thenReturn(Optional.of(request));
+        when(requests.findDetailedByIdForUpdate(any())).thenReturn(Optional.of(request));
         when(request.getCustomer()).thenReturn(owner);
         when(owner.getId()).thenReturn(UUID.randomUUID());
         ResponseStatusException error=assertThrows(ResponseStatusException.class,
@@ -86,7 +86,7 @@ class QuoteServiceTest {
         when(suppliers.findByUser_Id(userId)).thenReturn(Optional.of(supplier));
         when(supplier.getStatus()).thenReturn(in.buildsupply.supplier.SupplierStatus.VERIFIED);
         when(supplier.getId()).thenReturn(UUID.randomUUID());
-        when(requests.findDetailedById(any())).thenReturn(Optional.of(request));
+        when(requests.findDetailedByIdForUpdate(any())).thenReturn(Optional.of(request));
         when(request.getStatus()).thenReturn("OPEN");
         when(request.getExpiresAt()).thenReturn(null);
         when(request.getItems()).thenReturn(java.util.List.of(allowedItem));
