@@ -83,14 +83,15 @@ public class QuoteService {
         user(userId,Role.SUPPLIER);
         Supplier supplier=suppliers.findByUser_Id(userId).orElseThrow(()->new ResponseStatusException(HttpStatus.FORBIDDEN,"Supplier profile required"));
         if(supplier.getStatus()!=SupplierStatus.VERIFIED)throw new ResponseStatusException(HttpStatus.FORBIDDEN,"Only verified suppliers can respond");
-        QuoteRequest request=requests.findDetailedById(requestId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Quote request not found"));
-        if(!"OPEN".equals(request.getStatus())||request.getExpiresAt()!=null&&request.getExpiresAt().isBefore(Instant.now()))
+        QuoteRequest request=requests.findDetailedByIdForUpdate(requestId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Quote request not found"));
+        if((!"OPEN".equals(request.getStatus())&& !"QUOTED".equals(request.getStatus()))||request.getExpiresAt()!=null&&request.getExpiresAt().isBefore(Instant.now()))
             throw new ResponseStatusException(HttpStatus.CONFLICT,"This quote request is no longer open");
         if(supplierQuotes.existsByQuoteRequest_IdAndSupplier_Id(requestId,supplier.getId()))
             throw new ResponseStatusException(HttpStatus.CONFLICT,"Your business has already responded to this request");
         if(input.items()==null||input.items().isEmpty()||input.items().size()>50)throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Add at least one priced item");
         Map<UUID,QuoteRequestItem> allowed=new HashMap<>();request.getItems().forEach(i->allowed.put(i.getId(),i));
         Set<UUID> seen=new HashSet<>();
+        if(input.validUntil()!=null&&!input.validUntil().isAfter(Instant.now()))throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Quote validity must be in the future");
         SupplierQuote response=new SupplierQuote(request,supplier,clean(input.notes(),2000),input.validUntil());
         for(SupplierQuoteItemInput item:input.items()){
             QuoteRequestItem requestItem=allowed.get(item.requestItemId());
@@ -98,17 +99,19 @@ public class QuoteService {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Each response item must reference a requested item with valid price, quantity and lead time");
             response.addItem(new SupplierQuoteItem(requestItem,item.unitPricePaise(),item.offeredQuantity(),item.leadTimeDays()));
         }
-        return view(supplierQuotes.save(response));
+        SupplierQuote saved=supplierQuotes.save(response);
+        request.setStatus("QUOTED");
+        return view(saved);
     }
     @Transactional
     public CustomerRequestView accept(UUID userId,UUID requestId,UUID supplierQuoteId){
         user(userId,Role.CUSTOMER);
-        QuoteRequest request=requests.findDetailedById(requestId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Quote request not found"));
+        QuoteRequest request=requests.findDetailedByIdForUpdate(requestId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Quote request not found"));
         if(!request.getCustomer().getId().equals(userId))throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Quote request not found");
         if(!"OPEN".equals(request.getStatus())&&!"QUOTED".equals(request.getStatus()))throw new ResponseStatusException(HttpStatus.CONFLICT,"This request cannot be accepted");
         SupplierQuote chosen=supplierQuotes.findDetailedById(supplierQuoteId).filter(s->s.getQuoteRequest().getId().equals(requestId))
           .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Supplier response not found"));
-        if(!"SUBMITTED".equals(chosen.getStatus()))throw new ResponseStatusException(HttpStatus.CONFLICT,"This supplier response is not available");
+        if(!"SUBMITTED".equals(chosen.getStatus())||chosen.getValidUntil()!=null&&!chosen.getValidUntil().isAfter(Instant.now()))throw new ResponseStatusException(HttpStatus.CONFLICT,"This supplier response is no longer available");
         chosen.setStatus("ACCEPTED");request.setStatus("ACCEPTED");
         for(SupplierQuote other:supplierQuotes.findAllByQuoteRequest_IdIn(List.of(requestId)))if(!other.getId().equals(chosen.getId())&&"SUBMITTED".equals(other.getStatus()))other.setStatus("REJECTED");
         List<SupplierQuoteView> responses=supplierQuotes.findAllByQuoteRequest_IdIn(List.of(requestId)).stream().map(this::view).toList();
