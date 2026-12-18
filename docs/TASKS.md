@@ -15,7 +15,7 @@ This is the central working backlog. A checked item means it has been implemente
 - [x] V1 base schema and V2 quote lifecycle schema applied to the Neon `production` branch; all ten application tables and V2 constraints were verified read-only.
 - [x] Flyway configured to baseline the pre-existing Neon schema at version 2; Spring Boot startup behavior remains to be verified.
 - [x] CI run #142 passed on commit `b901b06` (frontend production build and backend Maven verify).
-- [ ] Run and pass the expanded frontend lint/type-check/build CI after the CI workflow update in this branch.
+- [x] CI run #189 passed frontend lint, TypeScript type-check, Next.js production build and backend Maven verification on commit `8da00b0`.
 - [ ] Configure local environment secrets, start Spring Boot and verify Neon connectivity, Flyway history and Hibernate schema validation.
 - [ ] Complete local frontend → Next.js API routes → Spring Boot → Neon end-to-end testing.
 - [ ] Choose and cost backend hosting; deployment has not started.
@@ -106,7 +106,7 @@ This is the central working backlog. A checked item means it has been implemente
 ## 6. Frontend – Next.js
 
 - [x] Responsive marketing, category, search/filter and product detail pages.
-- [x] Customer account and quote workspace.
+- [x] Customer account and quote workspace; first-release UI creates one product per request while backend API/schema support multi-item requests.
 - [x] Supplier workspace and quote inbox/response workflow.
 - [x] Admin supplier review and product creation workspace.
 - [x] Server-side API proxies for authenticated requests.
