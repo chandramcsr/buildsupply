@@ -91,6 +91,7 @@ This is the central working backlog. A checked item means it has been implemente
 
 - [x] Supplier profile registration and pending verification status.
 - [x] Supplier workspace with profile status, own offers, offer creation, editing, pause and resume controls (new management APIs; CI and ownership tests pending).
+- [x] Hide/disable supplier offer management controls unless the supplier profile is VERIFIED.
 - [x] Admin supplier review queue with approve/reject actions.
 - [x] Admin canonical product creation.
 - [ ] Add supplier profile editing and document upload.
