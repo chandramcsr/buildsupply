@@ -23,8 +23,6 @@ set +a
 mvn spring-boot:run
 ```
 
-Alternatively, `docker compose up --build` reads the backend `.env` file.
-
 ## Run locally
 
 Requires Java 21 and Maven 3.9+.
@@ -65,6 +63,8 @@ A healthy response confirms the application started and its configured health ch
 - `POST /api/v1/suppliers/register` – authenticated SUPPLIER
 - `GET /api/v1/suppliers/me` – authenticated SUPPLIER
 - `POST /api/v1/suppliers/offers` – VERIFIED supplier only
+- `PUT /api/v1/suppliers/offers/{offerId}` – VERIFIED supplier updates their own offer only
+- `PATCH /api/v1/suppliers/offers/{offerId}/status` – VERIFIED supplier pauses or resumes their own offer only
 - `GET /api/v1/admin/suppliers` – ADMIN review queue
 - `PATCH /api/v1/admin/suppliers/{id}/status` – ADMIN verification decision
 - `POST /api/v1/admin/products` – ADMIN creates canonical product master records
