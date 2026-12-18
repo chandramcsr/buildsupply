@@ -16,6 +16,7 @@ This is the central working backlog. A checked item means it has been implemente
 - [x] Flyway configured to baseline the pre-existing Neon schema at version 2; Spring Boot startup behavior remains to be verified.
 - [x] CI run #142 passed on commit `b901b06` (frontend production build and backend Maven verify).
 - [x] CI run #189 passed frontend lint, TypeScript type-check, Next.js production build and backend Maven verification on commit `8da00b0`.
+- [x] CI run #198 passed the same checks plus nine backend unit tests on commit `5d9acca`.
 - [ ] Configure local environment secrets, start Spring Boot and verify Neon connectivity, Flyway history and Hibernate schema validation.
 - [ ] Complete local frontend → Next.js API routes → Spring Boot → Neon end-to-end testing.
 - [ ] Choose and cost backend hosting; deployment has not started.
@@ -61,6 +62,7 @@ This is the central working backlog. A checked item means it has been implemente
 - [x] Supplier responses restricted to items on the target request; one response per supplier/request.
 - [x] Request row locking for supplier submissions and acceptance; expired requests/responses rejected.
 - [x] Quote service unit tests for role guards, unknown users, cross-customer acceptance and invalid cross-request item references.
+- [x] Add supplier-offer authorization tests: unverified supplier denied, cross-supplier update denied, verified owner can update; all passed in CI run #198.
 - [ ] Expand quote tests for duplicate supplier response, expired request/response, acceptance race, multiple supplier responses and request state transitions.
 - [ ] Verify endpoint response/error contracts locally against PostgreSQL.
 - [ ] Add PostgreSQL-backed repository/integration tests.
@@ -90,12 +92,12 @@ This is the central working backlog. A checked item means it has been implemente
 ## 5. Supplier and catalog operations
 
 - [x] Supplier profile registration and pending verification status.
-- [x] Supplier workspace with profile status, own offers, offer creation, editing, pause and resume controls (new management APIs; CI and ownership tests pending).
+- [x] Supplier workspace with profile status, own offers, offer creation, editing, pause and resume controls (management APIs/UI and ownership tests pass CI run #198).
 - [x] Hide/disable supplier offer management controls unless the supplier profile is VERIFIED.
 - [x] Admin supplier review queue with approve/reject actions.
 - [x] Admin canonical product creation.
 - [ ] Add supplier profile editing and document upload.
-- [x] Add supplier offer edit, pause and resume APIs/UI with supplier ownership checks (CI and automated authorization tests pending).
+- [x] Add supplier offer edit, pause and resume APIs/UI with supplier ownership checks (backend authorization tests pass CI run #198).
 - [ ] Add offer expiry and stock update policies/workflows.
 - [ ] Define India-specific supplier verification: legal name, GSTIN where applicable, address, bank/payment details and document review.
 - [ ] Define canonical product attributes per launch category (cement grade/brand/pack size; steel grade/diameter/brand, etc.).
