@@ -9,6 +9,14 @@ Java 21, Spring Boot 3.5, Spring Security, JWT, Spring Data JPA, Flyway and Neon
 3. Set `DATABASE_URL` in JDBC format: `jdbc:postgresql://<pooled-host>/buildsupply?sslmode=require`.
 4. Set `DATABASE_USERNAME` and `DATABASE_PASSWORD` from Neon separately.
 5. Set `APP_JWT_SECRET` to a cryptographically random secret of at least 32 bytes.
+
+Generate one locally with:
+
+```bash
+openssl rand -base64 64
+```
+
+Paste the generated value into `backend/.env` as `APP_JWT_SECRET`. Do not share or commit it.
 6. Never commit `.env` or expose these values in frontend variables.
 
 Copy `.env.example` to `.env`, replace the placeholders with your Neon credentials and a strong JWT secret, then load it in your shell before running Spring Boot:
