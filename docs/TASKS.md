@@ -1,6 +1,6 @@
 # BuildSupply – Project Task Tracker
 
-Last updated: 2026-12-17 (quote lifecycle API and UI implementation added; CI and tests pending)
+Last updated: 2026-12-18 (quote lifecycle CI green; V2 migration validated on temporary Neon branch, not applied to production database)
 
 This is the central working backlog for BuildSupply. Use this file as the source of truth across work sessions. Update checkboxes and status whenever work is completed. A checked item means it has been implemented and verified, not merely drafted.
 
@@ -9,7 +9,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [x] Initial MVP code committed to `main` (69 files; commit `d4e6b66`).
 - [x] CI workflow added on `chore/ci-build-validation` (commit `d43b09d`).
 - [x] Draft PR #1 opened: https://github.com/chandramcsr/buildsupply/pull/1
-- [x] CI workflow execution and frontend/backend build results verified (application-code snapshot `d62399b` (the subsequent commit only updates this tracker); frontend and backend jobs passed).
+- [x] CI workflow execution verified on latest quote lifecycle code: frontend production build and backend Maven verification both passed on commit `df9e197` (run #132).
 - [x] Existing Sanchay Neon project selected; isolated `buildsupply` database created and six application tables plus eight seed categories deployed and verified on its `production` branch. Flyway baseline configuration is committed; application connectivity and Hibernate validation remain unverified.
 - [ ] MVP tested end-to-end. Local Neon/Spring Boot verification is intentionally deferred until the frontend flows are ready for integrated testing.
 - [ ] Hosting/deployment selected, costed and completed.
@@ -31,7 +31,7 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - [x] Confirm the intended Neon project/database and create isolated `buildsupply` database within the existing Sanchay Neon project (shared project, separate database).
 - [x] Apply initial BuildSupply schema to the isolated database and verify six tables: `app_users`, `suppliers`, `categories`, `products`, `supplier_offers`, `contact_messages`.
 - [x] Verify eight initial catalog categories were inserted by the migration.
-- [x] Configure Flyway baseline-on-migrate at version 1 to recognize the already-deployed schema without recreating tables; empty databases still run V1.
+- [x] Configure Flyway baseline-on-migrate at version 1 to recognize the already-deployed schema without recreating tables; empty databases still run V1.\n- [x] Validate V2 quote lifecycle DDL on a temporary Neon branch: four quote tables, indexes, foreign keys, uniqueness and check constraints verified; temporary branch deleted afterward.\n- [x] Recheck production `buildsupply` database after validation: original six tables remain; all four V2 quote tables remain absent. V2 is NOT applied.
 - [ ] Configure pooled JDBC URL, username and password through local/deployment environment secrets.
 - [ ] Verify backend can connect to Neon from local development.
 - [ ] Verify Flyway baseline/history through the Spring Boot application.
@@ -180,3 +180,4 @@ This is the central working backlog for BuildSupply. Use this file as the source
 - Do not mark a task complete until it has been tested or independently verified.
 - Keep pull requests small; do not merge PRs without explicit owner approval.
 - Update this tracker when scope changes, tasks are completed or new blockers appear.
+\n\n## Current implementation increment (2026-12-18)\n\n- [x] Quote lifecycle backend and customer/supplier frontend workflows pass CI (run #132, commit `df9e197`).\n- [x] Harden supplier response lifecycle: multiple suppliers may respond while request is OPEN/QUOTED; request row locking serializes acceptance; expired responses are rejected.\n- [x] Align supplier quote notes display with backend response DTO.\n- [x] Validate V2 migration on a temporary Neon branch and clean up the branch; production database remains unchanged.\n- [ ] Apply V2 to the production `buildsupply` database (requires explicit approval).\n- [ ] Configure local Neon credentials and verify Spring Boot startup, Flyway baseline/history and Hibernate validation.\n- [ ] Run end-to-end customer request → supplier response → customer acceptance against PostgreSQL.\n
