@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 
 type Offer = { id: string; supplier: string; city: string; state: string; unitPricePaise: number; minimumOrderQty: string; availableQty: string; unit: string; servicePincodes: string | null; leadTimeDays: number | null };
@@ -39,9 +40,9 @@ export default function ProductDetail({ slug }: { slug: string }) {
       {product.offers?.length ? <div className="mt-4 space-y-3">{[...product.offers].sort((a,b)=>a.unitPricePaise-b.unitPricePaise).map(offer=><article key={offer.id} className="rounded-2xl border border-stone-200 bg-white p-5">
         <div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-extrabold">{offer.supplier}</h3><p className="mt-1 text-sm text-stone-500">{offer.city}, {offer.state}</p></div><p className="text-xl font-black text-emerald-800">{inr(offer.unitPricePaise)} <span className="text-xs font-medium text-stone-500">/ {offer.unit}</span></p></div>
         <div className="mt-4 grid gap-2 text-sm text-stone-600 sm:grid-cols-2"><p>Minimum order: <strong>{offer.minimumOrderQty} {offer.unit}</strong></p><p>Available quantity: <strong>{offer.availableQty} {offer.unit}</strong></p>{offer.leadTimeDays !== null && <p>Lead time: <strong>{offer.leadTimeDays} days</strong></p>}{offer.servicePincodes && <p className="sm:col-span-2">Service pincodes: {offer.servicePincodes}</p>}</div>
-        <a href={`/contact?product=${encodeURIComponent(product.name)}&supplier=${encodeURIComponent(offer.supplier)}`} className="mt-4 inline-block rounded-xl bg-emerald-800 px-4 py-2 text-sm font-bold text-white">Request this offer</a>
+        <Link href={`/contact?product=${encodeURIComponent(product.name)}&supplier=${encodeURIComponent(offer.supplier)}`} className="mt-4 inline-block rounded-xl bg-emerald-800 px-4 py-2 text-sm font-bold text-white">Request this offer</Link>
       </article>)}</div> : <p className="mt-4 rounded-2xl bg-amber-50 p-5 text-sm text-amber-900">No supplier offers are published yet. Send an inquiry and our team can help confirm availability and pricing.</p>}
     </section>
-    <aside className="h-fit rounded-2xl border border-stone-200 bg-white p-6"><p className="text-sm font-bold text-emerald-800">Need a bulk quote?</p><h2 className="mt-2 text-xl font-black">Get pricing for your project</h2><p className="mt-3 text-sm leading-6 text-stone-600">Share your quantity and delivery pincode so supplier availability and freight can be confirmed.</p><a href={`/contact?product=${encodeURIComponent(product.name)}`} className="mt-6 block rounded-xl bg-emerald-800 px-4 py-3 text-center text-sm font-bold text-white">Request bulk pricing</a><a href="/catalog" className="mt-3 block text-center text-sm font-bold text-emerald-800">Back to catalog</a></aside>
+    <aside className="h-fit rounded-2xl border border-stone-200 bg-white p-6"><p className="text-sm font-bold text-emerald-800">Need a bulk quote?</p><h2 className="mt-2 text-xl font-black">Get pricing for your project</h2><p className="mt-3 text-sm leading-6 text-stone-600">Share your quantity and delivery pincode so supplier availability and freight can be confirmed.</p><Link href={`/contact?product=${encodeURIComponent(product.name)}`} className="mt-6 block rounded-xl bg-emerald-800 px-4 py-3 text-center text-sm font-bold text-white">Request bulk pricing</Link><Link href="/catalog" className="mt-3 block text-center text-sm font-bold text-emerald-800">Back to catalog</Link></aside>
   </div>;
 }
