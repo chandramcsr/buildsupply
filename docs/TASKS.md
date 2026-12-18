@@ -95,7 +95,8 @@ This is the central working backlog. A checked item means it has been implemente
 - [x] Admin supplier review queue with approve/reject actions.
 - [x] Admin canonical product creation.
 - [ ] Add supplier profile editing and document upload.
-- [x] Add supplier offer edit, pause and resume APIs/UI with supplier ownership checks (CI and automated authorization tests pending).\n- [ ] Add offer expiry and stock update policies/workflows.
+- [x] Add supplier offer edit, pause and resume APIs/UI with supplier ownership checks (CI and automated authorization tests pending).
+- [ ] Add offer expiry and stock update policies/workflows.
 - [ ] Define India-specific supplier verification: legal name, GSTIN where applicable, address, bank/payment details and document review.
 - [ ] Define canonical product attributes per launch category (cement grade/brand/pack size; steel grade/diameter/brand, etc.).
 - [ ] Add admin product editing, category and attribute management.
