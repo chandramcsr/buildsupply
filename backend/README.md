@@ -34,7 +34,7 @@ cd backend
 mvn spring-boot:run
 ```
 
-Flyway applies `src/main/resources/db/migration/V1__initial_schema.sql` automatically on an empty database. The initial schema for the dedicated Neon `buildsupply` database was applied directly before the application was connected. Therefore, Flyway is configured with `baseline-on-migrate=true` and `baseline-version=1`: it baselines a non-empty schema at V1 instead of trying to recreate existing tables, while a truly empty database still executes V1. Hibernate uses `ddl-auto=validate`; it does not generate or mutate tables.
+Flyway applies `src/main/resources/db/migration/V1__initial_schema.sql` automatically on an empty database. The V1 initial schema and V2 quote lifecycle schema for the dedicated Neon `buildsupply` database were applied directly before the application was connected. Therefore, Flyway is configured with `baseline-on-migrate=true` and `baseline-version=2`: it baselines this existing non-empty database at V2 rather than attempting to recreate tables. A truly empty database still executes V1 followed by V2. Hibernate uses `ddl-auto=validate`; it does not generate or mutate tables.
 
 Do not point this application at the Sanchay application's existing databases. Use only the isolated `buildsupply` database.
 
