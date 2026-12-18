@@ -67,6 +67,25 @@ export default function SupplierForm() {
     finally { setBusy(false); }
   }
 
+  async function toggleOffer(offer: Offer) {
+    setBusy(true); setError(''); setNotice('');
+    try {
+      const response = await fetch(`/api/suppliers/offers/${offer.id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ active: !offer.active })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || data.message || 'Unable to update offer status.');
+      await loadOffers();
+      setNotice(offer.active ? 'Offer paused and removed from the public catalog.' : 'Offer is active and visible in the public catalog.');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Unable to update offer status.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function submitOffer(e: FormEvent) {
     e.preventDefault(); setBusy(true); setError(''); setNotice('');
     const priceValue = Number(price);
@@ -119,7 +138,7 @@ export default function SupplierForm() {
       </form>}
     </section>}
     <section><div className="flex items-center justify-between gap-3"><h2 className="text-xl font-black">Your product offers</h2><button type="button" onClick={()=>loadOffers().catch(e=>setError(e.message))} className="text-sm font-bold text-emerald-800">Refresh</button></div>
-      {offers.length===0 ? <p className="mt-4 rounded-xl border border-dashed border-stone-300 p-6 text-sm text-stone-500">You have not published any offers yet.</p> : <div className="mt-4 space-y-3">{offers.map(o=><article key={o.id} className="rounded-2xl border border-stone-200 bg-white p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-extrabold">{o.productName}</h3><p className="mt-1 text-xs text-stone-500">{o.active?'Active offer':'Inactive offer'} · {o.unit}</p></div><p className="text-lg font-black text-emerald-800">{inr(o.unitPricePaise)}</p></div><div className="mt-3 grid gap-2 text-sm text-stone-600 sm:grid-cols-2"><p>MOQ: <strong>{o.minimumOrderQty} {o.unit}</strong></p><p>Available: <strong>{o.availableQty} {o.unit}</strong></p>{o.leadTimeDays!==null&&<p>Lead time: <strong>{o.leadTimeDays} days</strong></p>}{o.servicePincodes&&<p>Delivery pincodes: {o.servicePincodes}</p>}</div></article>)}</div>}
+      {offers.length===0 ? <p className="mt-4 rounded-xl border border-dashed border-stone-300 p-6 text-sm text-stone-500">You have not published any offers yet.</p> : <div className="mt-4 space-y-3">{offers.map(o=><article key={o.id} className="rounded-2xl border border-stone-200 bg-white p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-extrabold">{o.productName}</h3><p className="mt-1 text-xs text-stone-500">{o.active?'Active offer':'Inactive offer'} · {o.unit}</p></div><p className="text-lg font-black text-emerald-800">{inr(o.unitPricePaise)}</p></div><div className="mt-3 flex flex-wrap gap-2"><button type="button" disabled={busy} onClick={()=>void toggleOffer(o)} className="rounded-lg border border-stone-300 px-3 py-2 text-xs font-bold disabled:opacity-50">{o.active?'Pause offer':'Resume offer'}</button></div><div className="mt-3 grid gap-2 text-sm text-stone-600 sm:grid-cols-2"><p>MOQ: <strong>{o.minimumOrderQty} {o.unit}</strong></p><p>Available: <strong>{o.availableQty} {o.unit}</strong></p>{o.leadTimeDays!==null&&<p>Lead time: <strong>{o.leadTimeDays} days</strong></p>}{o.servicePincodes&&<p>Delivery pincodes: {o.servicePincodes}</p>}</div></article>)}</div>}
     </section>
     {error&&<p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
     {notice&&<p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
